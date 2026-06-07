@@ -1,0 +1,3235 @@
+<!DOCTYPE html>
+<html class="dark" lang="tr">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>Kıvılcım'ın Devre Macerası</title>
+    <!-- Google Fonts: Plus Jakarta Sans for Headers, Lexend for Body -->
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Plus+Jakarta+Sans:wght@700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "blueprint": "#1A2B3C",
+                        "surface": "#121414",
+                        "surface-dim": "#121414",
+                        "surface-bright": "#38393a",
+                        "surface-container": "#1e2020",
+                        "surface-container-high": "#282a2b",
+                        "surface-container-highest": "#333535",
+                        "on-surface": "#e2e2e2",
+                        "on-surface-variant": "#d0c6ab",
+                        "primary": "#ffd700",
+                        "on-primary": "#3a3000",
+                        "primary-container": "#ffd700",
+                        "on-primary-container": "#705e00",
+                        "secondary": "#ffb77b",
+                        "on-secondary": "#4d2700",
+                        "secondary-container": "#7a4100",
+                        "on-secondary-container": "#ffb270",
+                        "copper": "#B87333",
+                        "error": "#ffb4ab",
+                        "error-container": "#93000a",
+                        "on-error-container": "#ffdad6"
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.5rem",
+                        "lg": "1.0rem",
+                        "xl": "1.5rem",
+                        "full": "9999px"
+                    },
+                    fontFamily: {
+                        "sans": ["Lexend", "sans-serif"],
+                        "display": ["Plus Jakarta Sans", "sans-serif"]
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .blueprint-grid {
+            background-color: #121926;
+            background-image: 
+                linear-gradient(to right, rgba(255, 255, 255, 0.08) 1px, transparent 1px),
+                linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
+            background-size: 24px 24px;
+        }
+        .hard-offset-shadow {
+            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
+        }
+        .hard-offset-shadow-primary {
+            box-shadow: 4px 4px 0px 0px #3a3000;
+        }
+        .comic-border {
+            border: 3px solid #000;
+        }
+        .circuit-node-pulse {
+            animation: pulse-glow 1.5s infinite alternate;
+        }
+        @keyframes pulse-glow {
+            0% { box-shadow: 0 0 4px #ffd700, 0 0 8px #ffd700; }
+            100% { box-shadow: 0 0 12px #ffd700, 0 0 20px #ffd700; }
+        }
+        /* Electron current flow animation along wires */
+        @keyframes electron-flow {
+            to {
+                stroke-dashoffset: -40;
+            }
+        }
+        .electron-wire {
+            stroke-dasharray: 8, 12;
+            animation: electron-flow 1.5s linear infinite;
+        }
+        .electron-wire-fast {
+            stroke-dasharray: 8, 12;
+            animation: electron-flow 0.7s linear infinite;
+        }
+        /* Flicker animation for glowing bulb */
+        @keyframes flicker {
+            0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255,215,0,0.6)); }
+            50% { opacity: 0.9; filter: drop-shadow(0 0 15px rgba(255,215,0,0.8)); }
+        }
+        .bulb-glowing {
+            animation: flicker 1s infinite alternate;
+        }
+        /* Custom scrollbar */
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+    </style>
+</head>
+<body class="bg-blueprint text-on-surface font-sans h-screen overflow-hidden flex flex-col select-none">
+
+    <!-- Header Bar -->
+    <header class="bg-surface flex justify-between items-center px-4 py-2 border-b-4 border-black hard-offset-shadow z-50">
+        <div class="flex items-center gap-3">
+            <div class="w-12 h-12 bg-primary-container rounded-full border-3 border-black overflow-hidden flex items-center justify-center">
+                <!-- Using the local mascot screen.png -->
+                <img alt="Kıvılcım Avatar" class="w-full h-full object-cover" 
+                     src="Frontend/stitch_k_v_lc_m_n_devre_maceras/k_v_lc_m_character_mascot/screen.png"
+                     onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=150&q=80'"/>
+            </div>
+            <div>
+                <h1 class="font-display font-extrabold text-lg md:text-2xl text-primary uppercase tracking-tight leading-none">
+                    KIVILCIM'IN DEVRE MACERASI
+                </h1>
+                <p class="text-xs text-on-surface-variant leading-none mt-1 font-semibold">Buluşlar Kasabası Bilim Şenliği</p>
+            </div>
+        </div>
+        <div class="flex items-center gap-4">
+            <!-- Level Display -->
+            <div class="bg-surface-container border-2 border-black rounded-lg px-3 py-1 text-sm font-bold flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm text-secondary">emoji_events</span>
+                <span id="level-title-display">Seviye 1/4</span>
+            </div>
+            <!-- Battery Status -->
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span>
+                <div class="w-16 bg-surface-container border-2 border-black rounded-full h-4 relative overflow-hidden flex items-center">
+                    <div id="header-battery-fill" class="bg-primary h-full transition-all duration-500" style="width: 25%;"></div>
+                </div>
+                <span id="header-battery-percent" class="font-bold text-xs text-primary">25%</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Game Area -->
+    <main class="flex-1 relative blueprint-grid overflow-hidden flex flex-col md:flex-row">
+
+        <!-- Left: Game Play Workspace -->
+        <div class="flex-1 relative flex flex-col overflow-hidden">
+            <!-- Level Mission / Instruction Overlay -->
+            <div class="p-3 w-full max-w-2xl mx-auto z-10">
+                <div class="bg-surface-container border-3 border-black hard-offset-shadow p-3 flex items-start gap-3 rounded-lg">
+                    <div class="bg-primary-container p-1 rounded-lg border-2 border-black flex-shrink-0">
+                        <span class="material-symbols-outlined text-on-primary-container text-xl">science</span>
+                    </div>
+                    <div>
+                        <h2 id="level-mission-title" class="font-display font-bold text-base md:text-lg text-primary">Seviye 1: Işığı Aç!</h2>
+                        <p id="level-mission-desc" class="text-xs md:text-sm text-on-surface-variant font-medium">Bir pil ve bir ampulü birleştirerek kapalı devre oluştur ve ışığı yak.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SVG Circuit Connections Overlay -->
+            <svg id="wire-svg" class="absolute inset-0 w-full h-full z-20 pointer-events-none">
+                <!-- Permanent Wires will be drawn here -->
+                <g id="wires-group"></g>
+                <!-- Temp Wire being drawn currently -->
+                <path id="temp-wire-path" stroke="#ffb77b" stroke-width="6" stroke-linecap="round" fill="none" class="hidden"></path>
+            </svg>
+
+            <!-- Placed Components Canvas -->
+            <div id="canvas-area" class="flex-1 relative w-full h-full z-10 flex items-center justify-center p-4">
+                <!-- Slots and connections will be generated dynamically here -->
+            </div>
+
+            <!-- Devre Analiz Paneli (Floating Right) -->
+            <div id="circuit-analysis-panel" class="absolute top-4 right-4 z-30 w-72 bg-surface-container border-3 border-black rounded-xl p-3 hard-offset-shadow flex flex-col gap-2 pointer-events-auto">
+                <!-- Title -->
+                <div class="flex items-center justify-between border-b-2 border-black pb-1.5 mb-1">
+                    <span class="font-display font-extrabold text-[11px] text-primary uppercase flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm text-primary">analytics</span>
+                        DEVRE ANALİZİ
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <span class="text-[8px] bg-blueprint border border-black px-1.5 py-0.5 rounded font-bold text-secondary">ÖLÇÜM CİHAZI</span>
+                        <button onclick="toggleAnalysisPanel()" class="w-5 h-5 rounded border border-black bg-surface flex items-center justify-center hover:bg-slate-800 transition-colors" title="Daralt/Genişlet">
+                            <span id="analysis-panel-toggle-icon" class="material-symbols-outlined text-[10px] text-on-surface">keyboard_arrow_up</span>
+                        </button>
+                    </div>
+                </div>
+                <!-- Content -->
+                <div id="analysis-panel-content" class="text-xs space-y-2 text-on-surface-variant transition-all duration-300">
+                    <!-- Filled dynamically by JS -->
+                </div>
+            </div>
+
+            <!-- Sparky Hints Dialogue (Bottom Left) -->
+            <div class="absolute bottom-4 left-4 z-30 flex items-end gap-2 max-w-sm md:max-w-md pointer-events-none">
+                <div class="w-16 h-16 md:w-20 md:h-20 bg-primary-container rounded-xl border-3 border-black overflow-hidden flex-shrink-0 pointer-events-auto">
+                    <!-- Using local mascot screen.png -->
+                    <img alt="Kıvılcım Mascot" class="w-full h-full object-cover" 
+                         src="Frontend/stitch_k_v_lc_m_n_devre_maceras/k_v_lc_m_character_mascot/screen.png"
+                         onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=150&q=80'"/>
+                </div>
+                <div class="bg-white text-blueprint p-3 rounded-2xl border-3 border-black relative mb-4 hard-offset-shadow pointer-events-auto max-h-24 overflow-y-auto">
+                    <div class="absolute -left-2 bottom-3 w-4 h-4 bg-white border-b-3 border-l-3 border-black rotate-45"></div>
+                    <p id="sparky-bubble" class="font-bold text-xs md:text-sm leading-snug">Hadi başlayalım! İlk seviyede bir pil ve bir ampulü birbirine bağlamalıyız.</p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right / Bottom: Control Panel & Inventory -->
+        <div class="w-full md:w-80 bg-surface-container border-t-4 md:border-t-0 md:border-l-4 border-black flex flex-col p-4 z-30">
+            <!-- Level Selector Dashboard -->
+            <div class="mb-4">
+                <h3 class="font-display font-bold text-xs text-secondary uppercase tracking-wider mb-2">Harita</h3>
+                <div class="grid grid-cols-5 gap-1.5">
+                    <button onclick="changeLevel(1)" id="btn-lvl-1" class="comic-border rounded bg-primary text-black font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">1</button>
+                    <button onclick="changeLevel(2)" id="btn-lvl-2" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">2</button>
+                    <button onclick="changeLevel(3)" id="btn-lvl-3" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">3</button>
+                    <button onclick="changeLevel(4)" id="btn-lvl-4" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">4</button>
+                    <button onclick="changeLevel(5)" id="btn-lvl-5" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">5</button>
+                    <button onclick="changeLevel(6)" id="btn-lvl-6" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">6</button>
+                    <button onclick="changeLevel(7)" id="btn-lvl-7" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">7</button>
+                    <button onclick="changeLevel(8)" id="btn-lvl-8" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">8</button>
+                    <button onclick="changeLevel(9)" id="btn-lvl-9" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">9</button>
+                    <button onclick="changeLevel(10)" id="btn-lvl-10" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">10</button>
+                    <button onclick="changeLevel(11)" id="btn-lvl-11" class="col-span-5 mt-1.5 comic-border rounded bg-surface text-on-surface opacity-40 font-bold py-1.5 text-center text-xs hard-offset-shadow cursor-not-allowed">SERBEST ATÖLYE 🔒</button>
+                </div>
+            </div>
+
+            <!-- Inventory Tray -->
+            <div class="flex-1 flex flex-col overflow-hidden">
+                <div class="flex justify-between items-center mb-2">
+                    <h3 class="font-display font-bold text-xs text-secondary uppercase tracking-wider">Laboratuvar Çantası</h3>
+                    <span class="text-[10px] text-on-surface-variant font-semibold">Sürükle veya Seç ve Yerleştir</span>
+                </div>
+                
+                <!-- Draggable / Selectable Tools list -->
+                <div id="inventory-list" class="flex-1 overflow-y-auto pr-1 flex md:flex-col gap-3 py-2 no-scrollbar md:h-auto min-h-[110px]">
+                    <!-- Items populated by JS -->
+                </div>
+            </div>
+
+            <!-- Simulation Controls and Action Buttons -->
+            <div class="mt-4 pt-3 border-t border-surface-container-highest flex flex-col gap-3">
+                <div class="flex gap-2">
+                    <button onclick="clearWires()" class="flex-1 bg-surface border-3 border-black text-on-surface font-bold py-2 rounded-lg text-sm hard-offset-shadow hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:shadow-none transition-all">
+                        Kabloları Sil
+                    </button>
+                    <button onclick="resetLevel()" class="flex-1 bg-surface border-3 border-black text-on-surface font-bold py-2 rounded-lg text-sm hard-offset-shadow hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:shadow-none transition-all">
+                        Temizle
+                    </button>
+                </div>
+                <button id="power-btn" onclick="toggleSimulation()" class="w-full bg-secondary border-3 border-black text-on-secondary font-display font-extrabold text-lg py-3 rounded-xl hard-offset-shadow hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2">
+                    <span class="material-symbols-outlined text-2xl font-bold">bolt</span>
+                    <span>DEVREYİ BAĞLA!</span>
+                </button>
+            </div>
+        </div>
+    </main>
+
+    <!-- Bottom Navigation (Educational Summary Links) -->
+    <footer class="bg-surface-container-highest border-t-4 border-black px-4 py-2 z-40">
+        <div class="flex justify-around items-center">
+            <button onclick="showInfoModal('open-close')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-xl">settings_input_component</span>
+                <span>Açık/Kapalı</span>
+            </button>
+            <button onclick="showInfoModal('switch')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-xl">toggle_on</span>
+                <span>Anahtar</span>
+            </button>
+            <button onclick="showInfoModal('conductors')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-xl">electric_bolt</span>
+                <span>İletken/Yalıtkan</span>
+            </button>
+            <button onclick="showInfoModal('series-parallel')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-xl">format_list_bulleted</span>
+                <span>Seri/Paralel</span>
+            </button>
+            <button onclick="showInfoModal('ammeter-voltmeter')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-xl">speed</span>
+                <span>A/V metre</span>
+            </button>
+            <button onclick="showInfoModal('ohm-law')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
+                <span class="material-symbols-outlined text-xl">function</span>
+                <span>Ohm Kanunu</span>
+            </button>
+        </div>
+        <!-- Developer Credit -->
+        <div class="text-center mt-1 border-t border-surface-container pt-1">
+            <p class="text-[9px] text-on-surface-variant/40 font-semibold tracking-wide">Kıvılcım'ın Devre Macerası &bull; Geliştirici: <span class="text-primary/60">Ferit Efe Türksad Çolak</span> &bull; HTML5 &bull; İl&ouml;kul / Ortaokul Fen Bilgisi</p>
+        </div>
+    </footer>
+
+    <!-- SUCCESS LEVEL COMPLETED MODAL -->
+    <div id="success-modal" class="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-white text-blueprint w-full max-w-md comic-border rounded-2xl hard-offset-shadow p-6 relative flex flex-col items-center text-center">
+            <!-- Confetti Particle container mockup -->
+            <div class="absolute -top-12 text-6xl">🎉</div>
+            <h2 class="font-display font-extrabold text-3xl text-secondary mb-2 uppercase">BAŞARDIN!</h2>
+            <p id="success-modal-message" class="text-sm font-semibold mb-6">Elektrik akımı başarıyla ampule ulaştı ve ışığı yaktı! Kasabamız biraz daha aydınlandı.</p>
+            <div class="w-full flex flex-col gap-2">
+                <button id="next-level-btn" onclick="proceedToNextLevel()" class="w-full bg-primary border-3 border-black text-black font-display font-extrabold text-md py-3 rounded-xl hard-offset-shadow hover:translate-y-[2px] active:translate-y-[4px] transition-all">
+                    SONRAKİ SEVİYEYE GEÇ!
+                </button>
+                <button onclick="document.getElementById('success-modal').classList.add('hidden')" class="w-full bg-slate-200 border-3 border-black text-slate-700 font-bold py-2 rounded-xl text-sm hover:translate-y-[2px] active:translate-y-[4px]">
+                    Kapat
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- EDUCATIONAL INFO MODAL -->
+    <div id="info-modal" class="fixed inset-0 bg-black/80 z-[100] flex items-center justify-center p-4 hidden">
+        <div class="bg-white text-blueprint w-full max-w-lg comic-border rounded-2xl hard-offset-shadow p-6 relative">
+            <button onclick="document.getElementById('info-modal').classList.add('hidden')" class="absolute top-3 right-3 w-8 h-8 rounded-full border-2 border-black flex items-center justify-center font-bold hover:bg-slate-100">&times;</button>
+            <div id="info-modal-content">
+                <!-- Filled dynamically by JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- UNIVERSAL NOTIFY MODAL -->
+    <div id="notify-modal" class="fixed inset-0 bg-black/70 z-[200] flex items-center justify-center p-4 hidden" style="backdrop-filter:blur(4px)">
+        <div id="notify-box" class="bg-surface w-full max-w-sm comic-border rounded-2xl hard-offset-shadow p-6 relative flex flex-col items-center text-center transform transition-all duration-300 scale-95 opacity-0">
+            <!-- Icon -->
+            <div id="notify-icon" class="text-5xl mb-3 animate-bounce"></div>
+            <!-- Title -->
+            <h3 id="notify-title" class="font-display font-extrabold text-xl mb-2 uppercase"></h3>
+            <!-- Message -->
+            <p id="notify-message" class="text-sm text-on-surface-variant leading-relaxed mb-5"></p>
+            <!-- Action button -->
+            <button id="notify-btn" onclick="closeNotify()" class="w-full font-display font-extrabold py-3 rounded-xl border-3 border-black text-base hard-offset-shadow hover:translate-y-[2px] active:translate-y-[4px] transition-all">
+                Tamam
+            </button>
+        </div>
+    </div>
+
+    <!-- AUDIO SOUND EFFECTS MOCKUP (No outer resources needed) -->
+    <script>
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        let audioCtx;
+        function playBeep(freq, type, duration) {
+            try {
+                if (!audioCtx) audioCtx = new AudioCtx();
+                const osc = audioCtx.createOscillator();
+                const gain = audioCtx.createGain();
+                osc.type = type || 'sine';
+                osc.frequency.setValueAtTime(freq || 440, audioCtx.currentTime);
+                gain.gain.setValueAtTime(0.05, audioCtx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
+                osc.connect(gain);
+                gain.connect(audioCtx.destination);
+                osc.start();
+                osc.stop(audioCtx.currentTime + duration);
+            } catch(e) { console.log("Audio not allowed or supported yet"); }
+        }
+        function playSuccessSound() {
+            playBeep(261.63, 'triangle', 0.1); // C4
+            setTimeout(() => playBeep(329.63, 'triangle', 0.1), 100); // E4
+            setTimeout(() => playBeep(392.00, 'triangle', 0.1), 200); // G4
+            setTimeout(() => playBeep(523.25, 'triangle', 0.3), 300); // C5
+        }
+        function playErrorSound() {
+            playBeep(180, 'sawtooth', 0.15);
+            setTimeout(() => playBeep(130, 'sawtooth', 0.25), 150);
+        }
+        function playClickSound() {
+            playBeep(600, 'sine', 0.05);
+        }
+    </script>
+
+    <!-- MAIN GAME JAVASCRIPT CODE -->
+    <script>
+        // Levels definition
+        const LEVELS = [
+            {
+                id: 1,
+                title: "Seviye 1: Temel Bağlantı (Aydınlığı Geri Getir)",
+                description: "Bir pil ve bir ampulü birleştirerek kapalı bir elektrik devresi kur ve ışığı yak.",
+                hint: "Kıvılcım: Pilin artı (+) ucundan çıkan akım ampulden geçip pilin eksi (-) ucuna geri dönmeli! Kablo simgelerine tıkla ve düğümler arasında kablolar çek.",
+                inventory: ["battery", "bulb"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 25, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 75, y: 50, label: "Ampul Yuvası", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] }
+                ]
+            },
+            {
+                id: 2,
+                title: "Seviye 2: Kontrol Sende (Anahtar)",
+                description: "Devreye bir şalter (anahtar) ekle. Devreyi kur, şaltere tıklayarak onu kapat ve ampulün yanmasını kontrol et.",
+                hint: "Kıvılcım: Pili, anahtarı ve ampulü seri (arka arkaya) bağlamalısın. Akım anahtardan geçebilmeli! Unutma, şaltere tıklayarak konumunu açıp kapatabilirsin.",
+                inventory: ["battery", "bulb", "switch"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 20, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_switch", type: "switch", x: 50, y: 30, label: "Anahtar Yuvası", terminals: [{ id: "sw_in", label: "A", dx: -52, dy: 0 }, { id: "sw_out", label: "B", dx: 52, dy: 0 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 80, y: 50, label: "Ampul Yuvası", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] }
+                ]
+            },
+            {
+                id: 3,
+                title: "Seviye 3: Seri ve Paralel Bağlantı",
+                description: "İki ampulü bağlayarak enerji paylaşımını gözlemle. En parlak ışık için paralel bağla (her iki ampul de pilden tam gücü alsın).",
+                hint: "Kıvılcım: Paralel bağlantıda her iki ampulün de kolları pile doğrudan ulaşmalıdır. Akım iki ayrı yoldan akmalı! Seri yaparsan direnç artacağı için ampuller zayıf (dim/turuncu) yanar.",
+                inventory: ["battery", "bulb", "bulb"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 15, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 55, y: 30, label: "Ampul 1", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] },
+                    { id: "slot_bulb2", type: "bulb", x: 55, y: 70, label: "Ampul 2", terminals: [{ id: "bulb2_in", label: "A", dx: 0, dy: -60 }, { id: "bulb2_out", label: "B", dx: 0, dy: 60 }] }
+                ]
+            },
+            {
+                id: 4,
+                title: "Seviye 4: İletken ve Yalıtkan Testi",
+                description: "Kopan kablonun yerine demir ataş, plastik silgi veya tahta parçası yerleştirerek malzeme iletkenliğini test et.",
+                hint: "Kıvılcım: Demir ataş gibi metaller elektriği ileten İLETKENLERDİR. Silgi ve tahta ise akımı engelleyen YALITKANLARDIR.",
+                inventory: ["battery", "bulb", "paperclip", "eraser", "wood"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 20, y: 65, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 80, y: 65, label: "Ampul Yuvası", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] },
+                    { id: "slot_material", type: "material", x: 50, y: 35, label: "Test Yuvası", terminals: [{ id: "mat_in", label: "X", dx: -35, dy: 0 }, { id: "mat_out", label: "Y", dx: 35, dy: 0 }] }
+                ]
+            },
+            {
+                id: 5,
+                title: "Seviye 5: Ampermetre ile Tanışma",
+                description: "Devreye seri bir Ampermetre bağlayarak akım şiddetini ölç. Akımölçer seri bağlanmalıdır.",
+                hint: "Kıvılcım: Ampermetreyi akım yolunun üzerine (seri) bağlamalısın. Akım onun içinden geçmeli! Paralel bağlarsan kısa devreye yol açar.",
+                inventory: ["battery", "bulb", "ammeter"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 20, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_ammeter", type: "ammeter", x: 50, y: 30, label: "Ampermetre Yuvası", terminals: [{ id: "am_in", label: "A1", dx: -52, dy: 0 }, { id: "am_out", label: "A2", dx: 52, dy: 0 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 80, y: 50, label: "Ampul Yuvası", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] }
+                ]
+            },
+            {
+                id: 6,
+                title: "Seviye 6: Voltmetre Görevi",
+                description: "Ampulün iki ucuna paralel kablolar çekerek Voltmetre ile gerilimi (volt) ölç.",
+                hint: "Kıvılcım: Voltmetreyi ampulün iki yanından paralel olarak bağlamalısın! Bir ucunu ampulün girişine, diğerini çıkışına bağla.",
+                inventory: ["battery", "bulb", "voltmeter"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 20, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 55, y: 50, label: "Ampul Yuvası", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] },
+                    { id: "slot_voltmeter", type: "voltmeter", x: 85, y: 50, label: "Voltmetre Yuvası", terminals: [{ id: "volt_in", label: "V1", dx: 0, dy: -52 }, { id: "volt_out", label: "V2", dx: 0, dy: 52 }] }
+                ]
+            },
+            {
+                id: 7,
+                title: "Seviye 7: Gizli Tehlike (Kısa Devre)",
+                description: "Devrede kısa devreye sebep olan boş kabloyu silerek (makasa basarak) ampulü yak ve devreyi kurtar.",
+                hint: "Kıvılcım: Pilin artı ve eksi kutbunu doğrudan bağlayan bir kablo var! Akım ampule gitmek yerine bu dirençsiz yolu seçiyor. Bu kabloyu makasa tıklayarak sil!",
+                inventory: [],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 25, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 75, y: 50, label: "Ampul Yuvası", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] }
+                ],
+                prePlaced: { slot_bat: "battery", slot_bulb1: "bulb" },
+                preWired: [
+                    { from: "bat_pos", to: "bulb1_in" },
+                    { from: "bulb1_out", to: "bat_neg" },
+                    { from: "bat_pos", to: "bat_neg" } // the short circuit wire
+                ]
+            },
+            {
+                id: 8,
+                title: "Seviye 8: Direncin Gücü",
+                description: "Devreye seri bir sabit Direnç yerleştirerek ampulün loş/güvenli yanmasını sağla.",
+                hint: "Kıvılcım: Pil, direnç ve ampulü seri olarak arka arkaya bağlamalısın! Direnç akımı yavaşlatarak ampulü koruyacaktır.",
+                inventory: ["battery", "bulb", "resistor"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 20, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_res", type: "resistor", x: 50, y: 30, label: "Direnç Yuvası", terminals: [{ id: "res_in", label: "R1", dx: -35, dy: 0 }, { id: "res_out", label: "R2", dx: 35, dy: 0 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 80, y: 50, label: "Ampul Yuvası", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] }
+                ]
+            },
+            {
+                id: 9,
+                title: "Seviye 9: Reosta Kullanımı",
+                description: "Sürgülü Direnç (Reosta) kullanarak ampulün parlaklığını canlı olarak ayarla.",
+                hint: "Kıvılcım: Pil, reosta ve ampulü seri bağla! Devreyi çalıştırdıktan sonra reostanın altındaki sürgüyü sağa/sola kaydırarak ampulün parlaklığını kontrol et.",
+                inventory: ["battery", "bulb", "rheostat"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 20, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_rheo", type: "rheostat", x: 50, y: 30, label: "Reosta Yuvası", terminals: [{ id: "rheo_in", label: "Rh1", dx: -35, dy: 0 }, { id: "rheo_out", label: "Rh2", dx: 35, dy: 0 }] },
+                    { id: "slot_bulb1", type: "bulb", x: 80, y: 50, label: "Ampul Yuvası", terminals: [{ id: "bulb1_in", label: "A", dx: 0, dy: -60 }, { id: "bulb1_out", label: "B", dx: 0, dy: 60 }] }
+                ]
+            },
+            {
+                id: 10,
+                title: "Seviye 10: Enerjinin Dönüşümü",
+                description: "Elektrik enerjisini hareket (Motor) veya ses (Zil) enerjisine dönüştürerek devreyi çalıştır.",
+                hint: "Kıvılcım: Pilin yanına motoru veya zili bağla! Enerjiyi verdiğinde motorun pervanesinin döndüğünü (kinetik) veya zilin çaldığını (ses) göreceksin.",
+                inventory: ["battery", "motor", "buzzer"],
+                slots: [
+                    { id: "slot_bat", type: "battery", x: 20, y: 50, label: "Pil Yuvası", terminals: [{ id: "bat_pos", label: "+", dx: -35, dy: -50 }, { id: "bat_neg", label: "-", dx: 35, dy: 50 }] },
+                    { id: "slot_load", type: "material", x: 80, y: 50, label: "Dönüşüm Yuvası", terminals: [{ id: "load_in", label: "X", dx: -35, dy: 0 }, { id: "load_out", label: "Y", dx: 35, dy: 0 }] }
+                ]
+            },
+            {
+                id: 11,
+                title: "Sınırsız Atölye (Serbest Tasarım)",
+                description: "Tüm devre elemanlarını sınırsızca yerleştir, kendi karmaşık elektrik devrelerini tasarla!",
+                hint: "Kıvılcım: Atölyedesin! Buradaki yuvalara dilediğin her şeyi yerleştirebilirsin. Bir bileşeni kaldırmak istersen üzerine çift tıklayabilirsin veya 'Temizle' butonuna basabilirsin.",
+                inventory: ["battery", "bulb", "switch", "resistor", "rheostat", "motor", "buzzer", "ammeter", "voltmeter", "paperclip", "wood", "eraser", "nail", "coin", "ruler"],
+                slots: [
+                    { id: "slot_w1", type: "any", x: 15, y: 30, label: "Yuva 1", terminals: [{ id: "w1_t1", label: "A", dx: -35, dy: 0 }, { id: "w1_t2", label: "B", dx: 35, dy: 0 }] },
+                    { id: "slot_w2", type: "any", x: 40, y: 30, label: "Yuva 2", terminals: [{ id: "w2_t1", label: "A", dx: -35, dy: 0 }, { id: "w2_t2", label: "B", dx: 35, dy: 0 }] },
+                    { id: "slot_w3", type: "any", x: 65, y: 30, label: "Yuva 3", terminals: [{ id: "w3_t1", label: "A", dx: -35, dy: 0 }, { id: "w3_t2", label: "B", dx: 35, dy: 0 }] },
+                    { id: "slot_w4", type: "any", x: 90, y: 30, label: "Yuva 4", terminals: [{ id: "w4_t1", label: "A", dx: -35, dy: 0 }, { id: "w4_t2", label: "B", dx: 35, dy: 0 }] },
+                    { id: "slot_w5", type: "any", x: 15, y: 70, label: "Yuva 5", terminals: [{ id: "w5_t1", label: "A", dx: -35, dy: 0 }, { id: "w5_t2", label: "B", dx: 35, dy: 0 }] },
+                    { id: "slot_w6", type: "any", x: 40, y: 70, label: "Yuva 6", terminals: [{ id: "w6_t1", label: "A", dx: -35, dy: 0 }, { id: "w6_t2", label: "B", dx: 35, dy: 0 }] },
+                    { id: "slot_w7", type: "any", x: 65, y: 70, label: "Yuva 7", terminals: [{ id: "w7_t1", label: "A", dx: -35, dy: 0 }, { id: "w7_t2", label: "B", dx: 35, dy: 0 }] },
+                    { id: "slot_w8", type: "any", x: 90, y: 70, label: "Yuva 8", terminals: [{ id: "w8_t1", label: "A", dx: -35, dy: 0 }, { id: "w8_t2", label: "B", dx: 35, dy: 0 }] }
+                ]
+            }
+        ];
+
+        // Component Definitions for Visual Rendering
+        const COMPONENT_META = {
+            battery: {
+                name: "Pil",
+                icon: "🔋",
+                getSVG: (id) => `
+                    <svg id="${id}_svg" viewBox="0 0 120 70" class="w-full h-full">
+                        <rect x="15" y="10" width="80" height="50" rx="6" fill="#1e3a8a" stroke="#000" stroke-width="3" />
+                        <rect x="15" y="10" width="40" height="50" rx="3" fill="#fbbf24" stroke="#000" stroke-width="3" />
+                        <rect x="95" y="25" width="10" height="20" rx="2" fill="#d1d5db" stroke="#000" stroke-width="2" />
+                        <text x="30" y="42" fill="#000" font-family="Plus Jakarta Sans" font-weight="800" font-size="22">+<\/text>
+                        <text x="75" y="40" fill="#fff" font-family="Plus Jakarta Sans" font-weight="800" font-size="22">-<\/text>
+                    <\/svg>`
+            },
+            bulb: {
+                name: "Ampul",
+                icon: "💡",
+                getSVG: (id, state) => {
+                    const isGlowing = state === 'glow';
+                    const isDim = state === 'dim';
+                    let bulbFill = 'rgba(209, 213, 219, 0.4)';
+                    let glowFilter = '';
+                    let wireColor = '#9ca3af';
+                    let rayVisibility = 'hidden';
+                    let rayStroke = '#fde047';
+                    let rayWidth = '4';
+                    let rayOpacity = '1.0';
+
+                    if (isGlowing) {
+                        bulbFill = 'url(#glow-grad)';
+                        glowFilter = 'class="bulb-glowing"';
+                        wireColor = '#fbbf24';
+                        rayVisibility = 'visible';
+                        rayStroke = '#fde047';
+                        rayWidth = '4.5';
+                        rayOpacity = '1.0';
+                    } else if (isDim) {
+                        bulbFill = 'url(#dim-grad)';
+                        glowFilter = 'class="bulb-glowing"';
+                        wireColor = '#f97316';
+                        rayVisibility = 'visible';
+                        rayStroke = '#f97316';
+                        rayWidth = '2';
+                        rayOpacity = '0.5';
+                    }
+
+                    return `
+                    <svg id="${id}_svg" viewBox="0 0 100 100" class="w-full h-full">
+                        <defs>
+                            <radialGradient id="glow-grad" cx="50%" cy="40%" r="50%">
+                                <stop offset="0%" stop-color="#fffbeb" stop-opacity="1" />
+                                <stop offset="60%" stop-color="#fef08a" stop-opacity="0.9" />
+                                <stop offset="100%" stop-color="#eab308" stop-opacity="0.5" />
+                            <\/radialGradient>
+                            <radialGradient id="dim-grad" cx="50%" cy="40%" r="50%">
+                                <stop offset="0%" stop-color="#ffedd5" stop-opacity="0.9" />
+                                <stop offset="70%" stop-color="#fed7aa" stop-opacity="0.7" />
+                                <stop offset="100%" stop-color="#ea580c" stop-opacity="0.3" />
+                            <\/radialGradient>
+                        <\/defs>
+                        <!-- Ray vectors -->
+                        <g style="visibility: ${rayVisibility}; stroke: ${rayStroke}; stroke-width: ${rayWidth}; stroke-linecap: round; opacity: ${rayOpacity};">
+                            <line x1="50" y1="10" x2="50" y2="2" />
+                            <line x1="20" y1="20" x2="12" y2="12" />
+                            <line x1="80" y1="20" x2="88" y2="12" />
+                            <line x1="15" y1="40" x2="5" y2="40" />
+                            <line x1="85" y1="40" x2="95" y2="40" />
+                        <\/g>
+                        <!-- Metal screw base -->
+                        <rect x="38" y="70" width="24" height="15" rx="3" fill="#9ca3af" stroke="#000" stroke-width="3" />
+                        <line x1="42" y1="75" x2="58" y2="75" stroke="#4b5563" stroke-width="2" />
+                        <line x1="42" y1="80" x2="58" y2="80" stroke="#4b5563" stroke-width="2" />
+                        <path d="M43,85 L57,85 L50,91 Z" fill="#374151" stroke="#000" stroke-width="2" />
+                        <!-- Glass bulb envelope -->
+                        <path d="M 50,20 C 30,20 28,60 40,70 L 60,70 C 72,60 70,20 50,20 Z" fill="${bulbFill}" ${glowFilter} stroke="#000" stroke-width="3" />
+                        <!-- Tungsten Filament -->
+                        <path d="M45,70 L47,45 L50,40 L53,45 L55,70" fill="none" stroke="${wireColor}" stroke-width="3" />
+                        <circle cx="50" cy="40" r="4" fill="${wireColor}" />
+                    <\/svg>`;
+                }
+            },
+            switch: {
+                name: "Şalter",
+                icon: "🔌",
+                getSVG: (id, state) => {
+                    const isClosed = state === 'closed';
+                    // Angle of the lever switch: 0 degrees if closed, -35 degrees if open
+                    const transform = isClosed ? 'rotate(0, 30, 60)' : 'rotate(-38, 30, 60)';
+                    return `
+                    <svg id="${id}_svg" viewBox="0 0 100 80" class="w-full h-full cursor-pointer">
+                        <!-- Switch Base -->
+                        <rect x="10" y="55" width="80" height="15" rx="4" fill="#78350f" stroke="#000" stroke-width="3" />
+                        <!-- Contact Nodes -->
+                        <circle cx="30" cy="57" r="6" fill="#fbbf24" stroke="#000" stroke-width="2" />
+                        <circle cx="70" cy="57" r="6" fill="#fbbf24" stroke="#000" stroke-width="2" />
+                        <!-- Knife blade lever -->
+                        <g transform="${transform}">
+                            <rect x="25" y="15" width="8" height="45" rx="2" fill="#ef4444" stroke="#000" stroke-width="2" />
+                            <circle cx="29" cy="20" r="4" fill="#fbbf24" stroke="#000" stroke-width="1" />
+                        <\/g>
+                        <!-- Label -->
+                        <text x="50" y="77" fill="#fff" font-family="Lexend" font-weight="bold" font-size="9" text-anchor="middle">
+                            ${isClosed ? 'KAPALI (AKIM GEÇER)' : 'AÇIK (AKIM KESİK)'}
+                        <\/text>
+                    <\/svg>`;
+                }
+            },
+            ammeter: {
+                name: "Ampermetre",
+                icon: "🔬",
+                getSVG: (id, current = 0) => {
+                    const maxA = 3.0;
+                    const val = Math.min(Math.max(current, 0), maxA);
+                    const angle = (val / maxA) * 120 - 60;
+                    return `
+                    <svg id="${id}_svg" viewBox="0 0 100 80" class="w-full h-full">
+                        <circle cx="50" cy="38" r="28" fill="#e0f2fe" stroke="#000" stroke-width="3"/>
+                        <circle cx="50" cy="38" r="22" fill="none" stroke="#0369a1" stroke-width="1.5" stroke-dasharray="3,2"/>
+                        <!-- Dial arc -->
+                        <path d="M 28,50 A 22,22 0 0,1 72,50" fill="none" stroke="#475569" stroke-width="2"/>
+                        <!-- Needle (rotated) -->
+                        <g transform="rotate(${angle}, 50, 38)">
+                            <line x1="50" y1="38" x2="50" y2="16" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+                        <\/g>
+                        <circle cx="50" cy="38" r="3" fill="#dc2626"/>
+                        <!-- Label -->
+                        <text x="50" y="44" fill="#0c4a6e" font-family="Lexend" font-weight="800" font-size="13" text-anchor="middle">A<\/text>
+                        <text x="50" y="75" fill="#94a3b8" font-family="Lexend" font-weight="bold" font-size="8" text-anchor="middle">AKIM: ${current.toFixed(2)} A<\/text>
+                        <!-- Terminals -->
+                        <line x1="22" y1="58" x2="14" y2="68" stroke="#000" stroke-width="2"/>
+                        <line x1="78" y1="58" x2="86" y2="68" stroke="#000" stroke-width="2"/>
+                    <\/svg>`;
+                }
+            },
+            voltmeter: {
+                name: "Voltmetre",
+                icon: "⚡",
+                getSVG: (id, voltage = 0) => {
+                    const maxV = 3.0;
+                    const val = Math.min(Math.max(voltage, 0), maxV);
+                    const angle = (val / maxV) * 120 - 60;
+                    return `
+                    <svg id="${id}_svg" viewBox="0 0 100 80" class="w-full h-full">
+                        <circle cx="50" cy="38" r="28" fill="#fef9c3" stroke="#000" stroke-width="3"/>
+                        <circle cx="50" cy="38" r="22" fill="none" stroke="#ca8a04" stroke-width="1.5" stroke-dasharray="3,2"/>
+                        <!-- Dial arc -->
+                        <path d="M 28,50 A 22,22 0 0,1 72,50" fill="none" stroke="#78350f" stroke-width="2"/>
+                        <!-- Needle (rotated) -->
+                        <g transform="rotate(${angle}, 50, 38)">
+                            <line x1="50" y1="38" x2="50" y2="16" stroke="#dc2626" stroke-width="2.5" stroke-linecap="round"/>
+                        <\/g>
+                        <circle cx="50" cy="38" r="3" fill="#dc2626"/>
+                        <!-- Label -->
+                        <text x="50" y="44" fill="#713f12" font-family="Lexend" font-weight="800" font-size="13" text-anchor="middle">V<\/text>
+                        <text x="50" y="75" fill="#94a3b8" font-family="Lexend" font-weight="bold" font-size="8" text-anchor="middle">GERİLİM: ${voltage.toFixed(2)} V<\/text>
+                        <line x1="22" y1="58" x2="14" y2="68" stroke="#000" stroke-width="2"/>
+                        <line x1="78" y1="58" x2="86" y2="68" stroke="#000" stroke-width="2"/>
+                    <\/svg>`;
+                }
+            },
+            resistor: {
+                name: "Sabit Direnç",
+                icon: "🟫",
+                getSVG: (id) => `
+                    <svg id="${id}_svg" viewBox="0 0 100 50" class="w-full h-full">
+                        <line x1="5" y1="25" x2="20" y2="25" stroke="#b87333" stroke-width="3"/>
+                        <rect x="20" y="12" width="60" height="26" rx="4" fill="#d6b99a" stroke="#000" stroke-width="2.5"/>
+                        <!-- Coloured bands -->
+                        <rect x="28" y="12" width="6" height="26" fill="#dc2626"/>
+                        <rect x="38" y="12" width="6" height="26" fill="#f97316"/>
+                        <rect x="48" y="12" width="6" height="26" fill="#eab308"/>
+                        <rect x="62" y="12" width="5" height="26" fill="#fbbf24" opacity="0.7"/>
+                        <line x1="80" y1="25" x2="95" y2="25" stroke="#b87333" stroke-width="3"/>
+                        <text x="50" y="46" fill="#9ca3af" font-family="Lexend" font-weight="bold" font-size="8" text-anchor="middle">DİRENÇ (2.0 Ω)<\/text>
+                    <\/svg>`
+            },
+            rheostat: {
+                name: "Reosta",
+                icon: "🎚️",
+                getSVG: (id, resistance = 2.5) => {
+                    const percent = ((resistance - 0.1) / 4.9) * 100;
+                    const knobX = 20 + (percent * 60 / 100);
+                    return `
+                    <svg id="${id}_svg" viewBox="0 0 100 80" class="w-full h-full">
+                        <!-- Ceramic body -->
+                        <rect x="15" y="25" width="70" height="20" rx="3" fill="#d1d5db" stroke="#000" stroke-width="2.5"/>
+                        <!-- Windings (hash lines) -->
+                        <line x1="20" y1="25" x2="20" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="25" y1="25" x2="25" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="30" y1="25" x2="30" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="35" y1="25" x2="35" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="40" y1="25" x2="40" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="45" y1="25" x2="45" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="50" y1="25" x2="50" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="55" y1="25" x2="55" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="60" y1="25" x2="60" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="65" y1="25" x2="65" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="70" y1="25" x2="70" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="75" y1="25" x2="75" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <line x1="80" y1="25" x2="80" y2="45" stroke="#4b5563" stroke-width="1.5"/>
+                        <!-- Metal rod above -->
+                        <line x1="10" y1="18" x2="90" y2="18" stroke="#9ca3af" stroke-width="3"/>
+                        <!-- Slider knob -->
+                        <rect x="${knobX - 4}" y="12" width="8" height="18" rx="1" fill="#ef4444" stroke="#000" stroke-width="1.5"/>
+                        <!-- Value text -->
+                        <text x="50" y="65" fill="#ffd700" font-family="Lexend" font-weight="bold" font-size="8" text-anchor="middle">REOSTA: ${resistance.toFixed(1)} Ω<\/text>
+                        <!-- Labels -->
+                        <text x="15" y="76" fill="#6b7280" font-family="Lexend" font-weight="bold" font-size="6" text-anchor="middle">Min R<\/text>
+                        <text x="85" y="76" fill="#6b7280" font-family="Lexend" font-weight="bold" font-size="6" text-anchor="middle">Max R<\/text>
+                    <\/svg>`;
+                }
+            },
+            motor: {
+                name: "Elektrik Motoru",
+                icon: "⚙️",
+                getSVG: (id, state) => {
+                    const isOn = state === 'on';
+                    return `
+                    <svg id="${id}_svg" viewBox="0 0 100 80" class="w-full h-full">
+                        <rect x="25" y="20" width="50" height="40" rx="6" fill="#374151" stroke="#000" stroke-width="3"/>
+                        <rect x="15" y="30" width="10" height="20" rx="3" fill="#9ca3af" stroke="#000" stroke-width="2"/>
+                        <rect x="75" y="30" width="10" height="20" rx="3" fill="#9ca3af" stroke="#000" stroke-width="2"/>
+                        <!-- Shaft -->
+                        <line x1="50" y1="20" x2="50" y2="10" stroke="#6b7280" stroke-width="4"/>
+                        <!-- Fan blade - rotates if on -->
+                        <g transform="translate(50,10)" style="${isOn ? 'animation: spin 0.5s linear infinite;' : ''}">
+                            <style>
+                                @keyframes spin { 100% { transform: rotate(360deg); } }
+                            <\/style>
+                            <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#ef4444" opacity="0.85" transform="rotate(0)"/>
+                            <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#ef4444" opacity="0.85" transform="rotate(120)"/>
+                            <ellipse cx="0" cy="-8" rx="4" ry="8" fill="#ef4444" opacity="0.85" transform="rotate(240)"/>
+                            <circle cx="0" cy="0" r="3" fill="#1f2937"/>
+                        <\/g>
+                        <text x="50" y="70" fill="#9ca3af" font-family="Lexend" font-weight="bold" font-size="7" text-anchor="middle">ELEKTRİK MOTORU<\/text>
+                    <\/svg>`;
+                }
+            },
+            buzzer: {
+                name: "Zil",
+                icon: "🔔",
+                getSVG: (id, state) => {
+                    const isRinging = state === 'ring';
+                    const vibration = isRinging ? 'class="animate-pulse"' : '';
+                    let ringLines = 'hidden';
+                    let fillCol = '#6b7280';
+                    if (isRinging) {
+                        ringLines = 'visible';
+                        fillCol = '#a855f7'; // purple glow for buzzer
+                    }
+                    return `
+                    <svg id="${id}_svg" viewBox="0 0 100 80" class="w-full h-full">
+                        <!-- Gong bowl -->
+                        <path d="M 50,15 C 32,15 32,45 50,45 C 68,45 68,15 50,15 Z" fill="${fillCol}" stroke="#000" stroke-width="3" />
+                        <!-- Clapper hammer -->
+                        <line x1="50" y1="45" x2="50" y2="58" stroke="#000" stroke-width="2.5" />
+                        <circle cx="50" cy="58" r="4.5" fill="#ef4444" stroke="#000" stroke-width="2" />
+                        <!-- Base -->
+                        <rect x="25" y="60" width="50" height="12" rx="2" fill="#374151" stroke="#000" stroke-width="2.5" />
+                        <!-- Vibration ripples -->
+                        <g style="visibility: ${ringLines}; stroke: #a855f7; stroke-width: 2.5; stroke-linecap: round; fill: none;">
+                            <path d="M 22,20 A 28,28 0 0,0 22,40" ${vibration}/>
+                            <path d="M 78,20 A 28,28 0 0,1 78,40" ${vibration}/>
+                        <\/g>
+                        <text x="50" y="78" fill="#9ca3af" font-family="Lexend" font-weight="bold" font-size="7" text-anchor="middle">ELEKTRİKLİ ZİL<\/text>
+                    <\/svg>`;
+                }
+            },
+            nail: {
+                name: "Demir Çivi",
+                category: "conductor",
+                icon: "🔩",
+                getSVG: () => `
+                    <svg viewBox="0 0 80 50" class="w-full h-full">
+                        <path d="M10,25 L60,20 L60,12 L70,12 L70,38 L60,38 L60,30 Z" fill="#9ca3af" stroke="#000" stroke-width="2.5"/>
+                        <line x1="50" y1="20" x2="50" y2="30" stroke="#4b5563" stroke-width="2" />
+                        <line x1="40" y1="21" x2="40" y2="29" stroke="#4b5563" stroke-width="2" />
+                        <line x1="30" y1="22" x2="30" y2="28" stroke="#4b5563" stroke-width="2" />
+                        <text x="40" y="47" fill="#a3a3a3" font-family="Lexend" font-weight="bold" font-size="9" text-anchor="middle">İLETKEN<\/text>
+                    <\/svg>`
+            },
+            paperclip: {
+                name: "Demir Ataş",
+                category: "conductor",
+                icon: "📎",
+                getSVG: () => `
+                    <svg viewBox="0 0 80 50" class="w-full h-full">
+                        <path d="M15,25 Q15,10 30,10 L50,10 Q65,10 65,25 Q65,40 50,40 L25,40 Q10,40 10,25 Q10,15 20,15 L45,15 Q55,15 55,25 Q55,32 48,32 L25,32" fill="none" stroke="#94a3b8" stroke-width="3" stroke-linecap="round"/>
+                        <text x="40" y="47" fill="#a3a3a3" font-family="Lexend" font-weight="bold" font-size="9" text-anchor="middle">İLETKEN<\/text>
+                    <\/svg>`
+            },
+            coin: {
+                name: "Bakır Para",
+                category: "conductor",
+                icon: "🪙",
+                getSVG: () => `
+                    <svg viewBox="0 0 60 60" class="w-full h-full">
+                        <circle cx="30" cy="30" r="24" fill="#ea580c" stroke="#000" stroke-width="3" />
+                        <circle cx="30" cy="30" r="19" fill="none" stroke="#9a3412" stroke-width="2" stroke-dasharray="4,2" />
+                        <text x="30" y="36" fill="#fff" font-family="Plus Jakarta Sans" font-weight="800" font-size="18" text-anchor="middle">₺<\/text>
+                        <text x="30" y="58" fill="#ea580c" font-family="Lexend" font-weight="bold" font-size="9" text-anchor="middle">İLETKEN<\/text>
+                    <\/svg>`
+            },
+            ruler: {
+                name: "Plastik Cetvel",
+                category: "insulator",
+                icon: "📏",
+                getSVG: () => `
+                    <svg viewBox="0 0 90 40" class="w-full h-full">
+                        <rect x="5" y="10" width="80" height="20" rx="3" fill="#38bdf8" fill-opacity="0.8" stroke="#000" stroke-width="2.5" />
+                        <line x1="15" y1="10" x2="15" y2="15" stroke="#000" stroke-width="2" />
+                        <line x1="25" y1="10" x2="25" y2="15" stroke="#000" stroke-width="2" />
+                        <line x1="35" y1="10" x2="35" y2="18" stroke="#000" stroke-width="2" />
+                        <line x1="45" y1="10" x2="45" y2="15" stroke="#000" stroke-width="2" />
+                        <line x1="55" y1="10" x2="55" y2="15" stroke="#000" stroke-width="2" />
+                        <line x1="65" y1="10" x2="65" y2="18" stroke="#000" stroke-width="2" />
+                        <line x1="75" y1="10" x2="75" y2="15" stroke="#000" stroke-width="2" />
+                        <text x="45" y="40" fill="#38bdf8" font-family="Lexend" font-weight="bold" font-size="9" text-anchor="middle">YALITKAN<\/text>
+                    <\/svg>`
+            },
+            wood: {
+                name: "Tahta Parçası",
+                category: "insulator",
+                icon: "🪵",
+                getSVG: () => `
+                    <svg viewBox="0 0 80 50" class="w-full h-full">
+                        <rect x="15" y="18" width="50" height="14" rx="2" fill="#b45309" stroke="#000" stroke-width="2.5" />
+                        <line x1="25" y1="21" x2="55" y2="21" stroke="#78350f" stroke-width="1.5"/>
+                        <line x1="20" y1="28" x2="50" y2="28" stroke="#78350f" stroke-width="1.5"/>
+                        <text x="40" y="47" fill="#b45309" font-family="Lexend" font-weight="bold" font-size="9" text-anchor="middle">YALITKAN<\/text>
+                    <\/svg>`
+            },
+            eraser: {
+                name: "Silgi",
+                category: "insulator",
+                icon: "🧽",
+                getSVG: () => `
+                    <svg viewBox="0 0 70 50" class="w-full h-full">
+                        <path d="M10,38 L25,12 L60,12 L60,38 Z" fill="#ec4899" stroke="#000" stroke-width="3" />
+                        <path d="M40,12 L40,38 L60,38 L60,12 Z" fill="#3b82f6" stroke="#000" stroke-width="1.5" />
+                        <text x="35" y="48" fill="#f472b6" font-family="Lexend" font-weight="bold" font-size="9" text-anchor="middle">YALITKAN<\/text>
+                    <\/svg>`
+            }
+        };
+
+        // Dynamically add terminal offset metadata to COMPONENT_META
+        COMPONENT_META.battery.terminals = [{ id: "pos", label: "+", dx: -35, dy: -50 }, { id: "neg", label: "-", dx: 35, dy: 50 }];
+        COMPONENT_META.bulb.terminals = [{ id: "in", label: "A", dx: 0, dy: -60 }, { id: "out", label: "B", dx: 0, dy: 60 }];
+        COMPONENT_META.switch.terminals = [{ id: "in", label: "A", dx: -52, dy: 0 }, { id: "out", label: "B", dx: 52, dy: 0 }];
+        COMPONENT_META.ammeter.terminals = [{ id: "in", label: "A1", dx: -52, dy: 0 }, { id: "out", label: "A2", dx: 52, dy: 0 }];
+        COMPONENT_META.voltmeter.terminals = [{ id: "in", label: "V1", dx: 0, dy: -52 }, { id: "out", label: "V2", dx: 0, dy: 52 }];
+        COMPONENT_META.resistor.terminals = [{ id: "in", label: "R1", dx: -35, dy: 0 }, { id: "out", label: "R2", dx: 35, dy: 0 }];
+        COMPONENT_META.rheostat.terminals = [{ id: "in", label: "Rh1", dx: -35, dy: 0 }, { id: "out", label: "Rh2", dx: 35, dy: 0 }];
+        COMPONENT_META.motor.terminals = [{ id: "in", label: "X", dx: -35, dy: 0 }, { id: "out", label: "Y", dx: 35, dy: 0 }];
+        COMPONENT_META.buzzer.terminals = [{ id: "in", label: "X", dx: -35, dy: 0 }, { id: "out", label: "Y", dx: 35, dy: 0 }];
+        
+        ['nail', 'paperclip', 'coin', 'ruler', 'wood', 'eraser'].forEach(key => {
+            if (COMPONENT_META[key]) {
+                COMPONENT_META[key].terminals = [{ id: "in", label: "X", dx: -35, dy: 0 }, { id: "out", label: "Y", dx: 35, dy: 0 }];
+            }
+        });
+
+        // Game State Variables
+        let currentLevelIndex = 0;
+        let isWorkshopUnlocked = false;
+        let selectedInventoryItem = null;
+        let placedComponents = {}; // slotId -> type
+        let switchStates = {}; // slotId -> 'open' / 'closed'
+        let rheostatValues = {}; // slotId -> resistance value (0.1 - 5.0)
+        let selectedMaterialItem = null;
+        
+        let wires = []; // Array of { id, from, to }
+        let wireCounter = 0;
+        let isSimulating = false;
+
+        // Sound effects variables
+        let buzzerInterval = null;
+
+        function startBuzzerSound() {
+            if (buzzerInterval) return;
+            buzzerInterval = setInterval(() => {
+                playBeep(880, 'sine', 0.08); // looping beeps for buzzer sound
+            }, 250);
+        }
+
+        function stopBuzzerSound() {
+            if (buzzerInterval) {
+                clearInterval(buzzerInterval);
+                buzzerInterval = null;
+            }
+        }
+
+        // Mouse/Touch drawing wire helper state
+        let drawingWireFrom = null;
+        let isDrawingWire = false;
+
+        // Optimized Wire mechanics state variables
+        let selectedNodeForWiring = null;
+        let activeSnapNodeId = null;
+        let wireDragStartX = 0;
+        let wireDragStartY = 0;
+        let hasDraggedWire = false;
+        let preventClickFlag = false;
+        let isClickWiringActive = false;
+
+        // Initialize Level
+        function loadLevel(levelIndex) {
+            playClickSound();
+            isSimulating = false;
+            drawingWireFrom = null;
+            isDrawingWire = false;
+            stopBuzzerSound();
+            
+            if (isClickWiringActive) {
+                stopClickWiring();
+            }
+
+            // Reset wiring selection state
+            selectedNodeForWiring = null;
+            activeSnapNodeId = null;
+            hasDraggedWire = false;
+            preventClickFlag = false;
+
+            // Reset UI
+            const pBtn = document.getElementById('power-btn');
+            pBtn.classList.replace('bg-red-600', 'bg-secondary');
+            pBtn.classList.replace('text-white', 'text-on-secondary');
+            pBtn.querySelector('span:last-child').textContent = 'DEVREYİ BAĞLA!';
+            pBtn.querySelector('.material-symbols-outlined').textContent = 'bolt';
+
+            currentLevelIndex = levelIndex;
+            const lvl = LEVELS[currentLevelIndex];
+
+            // Set Header Battery Charge indicator depending on levels progress
+            const maxCurriculumLvl = LEVELS.length - 1; // 10
+            const charge = lvl.id === 11 ? 100 : Math.round((lvl.id / maxCurriculumLvl) * 100);
+            document.getElementById('header-battery-fill').style.width = `${charge}%`;
+            document.getElementById('header-battery-percent').innerText = `${charge}%`;
+
+            // Active/inactive styling for map selectors
+            for(let i=0; i<LEVELS.length; i++) {
+                const mapBtn = document.getElementById(`btn-lvl-${i+1}`);
+                if (!mapBtn) continue;
+                if (i === currentLevelIndex) {
+                    if (i === 10) { // Workshop button
+                        mapBtn.className = "col-span-5 mt-1.5 comic-border rounded bg-primary text-black font-bold py-1.5 text-center text-xs hard-offset-shadow-primary transform translate-y-[2px]";
+                        mapBtn.innerHTML = `SERBEST ATÖLYE 🛠️`;
+                    } else {
+                        mapBtn.className = "comic-border rounded bg-primary text-black font-bold py-1 text-center text-sm hard-offset-shadow-primary transform translate-y-[2px]";
+                        mapBtn.innerHTML = `${i+1}`;
+                    }
+                } else if (i < currentLevelIndex + 1 || (i === 10 && isWorkshopUnlocked)) {
+                    // Unlocked
+                    if (i === 10) {
+                        mapBtn.className = "col-span-5 mt-1.5 comic-border rounded bg-secondary text-black font-bold py-1.5 text-center text-xs hard-offset-shadow hover:translate-y-[2px]";
+                        mapBtn.innerHTML = `SERBEST ATÖLYE 🛠️`;
+                    } else {
+                        mapBtn.className = "comic-border rounded bg-secondary text-black font-bold py-1 text-center text-sm hard-offset-shadow hover:translate-y-[2px]";
+                        mapBtn.innerHTML = `${i+1}`;
+                    }
+                } else {
+                    // Locked
+                    if (i === 10) {
+                        mapBtn.className = "col-span-5 mt-1.5 comic-border rounded bg-surface text-on-surface opacity-40 font-bold py-1.5 text-center text-xs hard-offset-shadow cursor-not-allowed";
+                        mapBtn.innerHTML = `SERBEST ATÖLYE 🔒`;
+                    } else {
+                        mapBtn.className = "comic-border rounded bg-surface text-on-surface opacity-40 font-bold py-1 text-center text-sm hard-offset-shadow cursor-not-allowed";
+                        mapBtn.innerHTML = `${i+1} 🔒`;
+                    }
+                }
+            }
+
+            // Load texts
+            if (lvl.id === 11) {
+                document.getElementById('level-title-display').innerText = `Serbest Atölye 🛠️`;
+            } else {
+                document.getElementById('level-title-display').innerText = `Seviye ${lvl.id}/${maxCurriculumLvl}`;
+            }
+            document.getElementById('level-mission-title').innerText = lvl.title;
+            document.getElementById('level-mission-desc').innerText = lvl.description;
+            document.getElementById('sparky-bubble').innerText = lvl.hint;
+
+            // Initialize level variables
+            placedComponents = lvl.prePlaced ? { ...lvl.prePlaced } : {};
+            switchStates = {};
+            rheostatValues = {};
+            if (placedComponents['slot_switch']) {
+                switchStates['slot_switch'] = 'open'; // default
+            }
+            selectedMaterialItem = null;
+            
+            wires = lvl.preWired ? JSON.parse(JSON.stringify(lvl.preWired)) : [];
+            // generate clean ids for pre-wired cables
+            wires.forEach((w, idx) => {
+                if (!w.id) w.id = `wire_pre_${idx + 1}`;
+            });
+            wireCounter = wires.length;
+            document.getElementById('wires-group').innerHTML = '';
+
+            // Draw Inventory
+            drawInventory();
+
+            // Draw Canvas Slots
+            const canvasArea = document.getElementById('canvas-area');
+            canvasArea.innerHTML = '';
+
+            lvl.slots.forEach(slot => {
+                const slotDiv = document.createElement('div');
+                slotDiv.id = slot.id;
+                slotDiv.className = "absolute comic-border bg-slate-800/40 border-dashed rounded-xl flex flex-col items-center justify-center pointer-events-auto transition-all duration-200";
+                
+                // Position layout
+                slotDiv.style.left = `${slot.x}%`;
+                slotDiv.style.top = `${slot.y}%`;
+                slotDiv.style.transform = `translate(-50%, -50%)`;
+
+                // Size of target container depending on component
+                if (slot.type === 'battery') {
+                    slotDiv.style.width = '160px';
+                    slotDiv.style.height = '100px';
+                } else if (slot.type === 'bulb') {
+                    slotDiv.style.width = '120px';
+                    slotDiv.style.height = '120px';
+                } else if (slot.type === 'switch') {
+                    slotDiv.style.width = '120px';
+                    slotDiv.style.height = '100px';
+                } else if (slot.type === 'voltmeter' || slot.type === 'ammeter') {
+                    slotDiv.style.width = '120px';
+                    slotDiv.style.height = '110px';
+                } else if (slot.type === 'resistor' || slot.type === 'rheostat') {
+                    slotDiv.style.width = '130px';
+                    slotDiv.style.height = '90px';
+                } else { // test material or transformations
+                    slotDiv.style.width = '130px';
+                    slotDiv.style.height = '110px';
+                }
+
+                // Inner label
+                slotDiv.innerHTML = `
+                    <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-2 text-on-surface-variant/40 hover:text-on-surface-variant/70 font-bold text-xs select-none">
+                        <span class="text-xl">📥<\/span>
+                        <span>${slot.label}<\/span>
+                    <\/div>
+                `;
+
+                // Click to snap support / auto-wire connection
+                slotDiv.onclick = (e) => {
+                    // Prevent terminal clicking triggering slot clicking
+                    if (e.target.classList.contains('terminal-node') || e.target.closest('.terminal-node')) return;
+                    
+                    if (isClickWiringActive && selectedNodeForWiring) {
+                        handleAutoWireToSlot(slot.id);
+                        return;
+                    }
+                    
+                    if (selectedInventoryItem) {
+                        snapComponentToSlot(selectedInventoryItem, slot.id);
+                    }
+                };
+
+                // Drag and drop support
+                slotDiv.ondragover = (e) => {
+                    e.preventDefault();
+                    slotDiv.classList.add('bg-primary-container/20', 'border-primary');
+                };
+                slotDiv.ondragleave = () => {
+                    slotDiv.classList.remove('bg-primary-container/20', 'border-primary');
+                };
+                slotDiv.ondrop = (e) => {
+                    e.preventDefault();
+                    slotDiv.classList.remove('bg-primary-container/20', 'border-primary');
+                    const itemType = e.dataTransfer.getData('text/plain');
+                    snapComponentToSlot(itemType, slot.id);
+                };
+
+                canvasArea.appendChild(slotDiv);
+            });
+
+            // Render pre-placed components in canvas
+            for (let slotId in placedComponents) {
+                renderPlacedComponent(slotId, placedComponents[slotId]);
+            }
+
+            // Redraw Wires
+            updateWiresDisplay();
+            updateAnalysisPanel('idle');
+        }
+
+        // Draw Inventory Tray dynamically
+        function drawInventory() {
+            const lvl = LEVELS[currentLevelIndex];
+            const invList = document.getElementById('inventory-list');
+            if (!invList) return;
+            invList.innerHTML = '';
+
+            // Group same components if multiple, but render them individually as items
+            const placedTypes = Object.values(placedComponents);
+            const placedCounts = {};
+            placedTypes.forEach(t => {
+                placedCounts[t] = (placedCounts[t] || 0) + 1;
+            });
+
+            lvl.inventory.forEach((itemKey, index) => {
+                // If NOT workshop, and this item has been placed, hide it
+                if (lvl.id !== 11) {
+                    if (placedCounts[itemKey] && placedCounts[itemKey] > 0) {
+                        placedCounts[itemKey]--;
+                        return;
+                    }
+                }
+
+                const meta = COMPONENT_META[itemKey] || { name: itemKey, icon: "📦" };
+                const itemDiv = document.createElement('div');
+                itemDiv.className = "flex-shrink-0 w-24 md:w-full bg-surface border-3 border-black rounded-lg p-2 flex items-center md:justify-start justify-center gap-2 cursor-pointer hard-offset-shadow hover:-translate-y-1 transition-all duration-150 select-none inventory-item-card";
+                itemDiv.setAttribute('data-type', itemKey);
+                itemDiv.onclick = () => selectInventoryItem(itemKey, itemDiv);
+                
+                // Add dragging
+                itemDiv.draggable = true;
+                itemDiv.ondragstart = (e) => {
+                    e.dataTransfer.setData('text/plain', itemKey);
+                    selectInventoryItem(itemKey, itemDiv);
+                };
+
+                itemDiv.innerHTML = `
+                    <span class="text-2xl">${meta.icon}<\/span>
+                    <span class="font-bold text-xs md:text-sm text-primary md:inline hidden truncate">${meta.name}<\/span>
+                `;
+                invList.appendChild(itemDiv);
+            });
+
+            // Populate Wire tool to inventory
+            const wireDiv = document.createElement('div');
+            wireDiv.className = "flex-shrink-0 w-24 md:w-full bg-surface border-3 border-black rounded-lg p-2 flex items-center md:justify-start justify-center gap-2 cursor-pointer hard-offset-shadow hover:-translate-y-1 transition-all duration-150 select-none";
+            wireDiv.onclick = () => {
+                playClickSound();
+                showNotify('info', '🔌 Kablo Nasıl Çekilir?', 'Yuvalardaki küçük parlayan yuvarlak <strong>terminal noktaları<\/strong> üzerine tıklayıp diğerine doğru sürükleyin — veya düğümlere <strong>sırayla tıklayarak<\/strong> bağlantı kurun!');
+            };
+            wireDiv.innerHTML = `
+                <span class="text-2xl">🔌<\/span>
+                <span class="font-bold text-xs md:text-sm text-secondary md:inline hidden">Kablo Çek<\/span>
+            `;
+            invList.appendChild(wireDiv);
+        }
+
+        // Remove component from slot
+        function removeComponentFromSlot(slotId) {
+            const type = placedComponents[slotId];
+            if (!type) return;
+            
+            playClickSound();
+            delete placedComponents[slotId];
+            if (type === 'switch') delete switchStates[slotId];
+            if (type === 'rheostat') delete rheostatValues[slotId];
+            
+            // Delete all wires connected to this slot's terminals!
+            const slotMeta = LEVELS[currentLevelIndex].slots.find(s => s.id === slotId);
+            if (slotMeta) {
+                const termIds = slotMeta.terminals.map(t => t.id);
+                wires = wires.filter(w => !termIds.includes(w.from) && !termIds.includes(w.to));
+            }
+            
+            // Re-render empty slot
+            const slotDiv = document.getElementById(slotId);
+            const slot = LEVELS[currentLevelIndex].slots.find(s => s.id === slotId);
+            
+            slotDiv.className = "absolute comic-border bg-slate-800/40 border-dashed rounded-xl flex flex-col items-center justify-center pointer-events-auto transition-all duration-200 z-10";
+            slotDiv.style.borderStyle = "dashed";
+            
+            if (slot.type === 'battery') {
+                slotDiv.style.width = '160px';
+                slotDiv.style.height = '100px';
+            } else if (slot.type === 'bulb') {
+                slotDiv.style.width = '120px';
+                slotDiv.style.height = '120px';
+            } else if (slot.type === 'switch') {
+                slotDiv.style.width = '120px';
+                slotDiv.style.height = '100px';
+            } else if (slot.type === 'voltmeter' || slot.type === 'ammeter') {
+                slotDiv.style.width = '120px';
+                slotDiv.style.height = '110px';
+            } else if (slot.type === 'resistor' || slot.type === 'rheostat') {
+                slotDiv.style.width = '130px';
+                slotDiv.style.height = '90px';
+            } else {
+                slotDiv.style.width = '130px';
+                slotDiv.style.height = '110px';
+            }
+            
+            slotDiv.innerHTML = `
+                <div class="absolute inset-0 flex flex-col items-center justify-center text-center p-2 text-on-surface-variant/40 hover:text-on-surface-variant/70 font-bold text-xs select-none">
+                    <span class="text-xl">📥<\/span>
+                    <span>${slot.label}<\/span>
+                <\/div>
+            `;
+            
+            // Rebind click to slot
+            slotDiv.onclick = (e) => {
+                if (e.target.classList.contains('terminal-node') || e.target.closest('.terminal-node')) return;
+                if (isClickWiringActive && selectedNodeForWiring) {
+                    handleAutoWireToSlot(slotId);
+                    return;
+                }
+                if (selectedInventoryItem) {
+                    snapComponentToSlot(selectedInventoryItem, slotId);
+                }
+            };
+            
+            drawInventory();
+            updateWiresDisplay();
+            if (isSimulating) runCircuitAnalysis(false);
+        }
+
+        // Selection inventory system
+        function selectInventoryItem(itemKey, element) {
+            playClickSound();
+            selectedInventoryItem = itemKey;
+            
+            // Remove selection class from other elements
+            document.querySelectorAll('.inventory-item-card').forEach(el => {
+                el.classList.remove('border-primary', 'bg-slate-900');
+            });
+            
+            if (element) {
+                element.classList.add('border-primary', 'bg-slate-900');
+            }
+
+            // Pulse compatable empty slots on canvas
+            const lvl = LEVELS[currentLevelIndex];
+            lvl.slots.forEach(slot => {
+                const slotDiv = document.getElementById(slot.id);
+                // Check if target slot is empty
+                if (!placedComponents[slot.id]) {
+                    // Is this slot compatible with this item category?
+                    const isMaterialTest = slot.type === 'material' && ['nail', 'coin', 'ruler', 'eraser', 'motor', 'buzzer', 'paperclip', 'wood'].includes(itemKey);
+                    const isExactMatch = slot.type === itemKey;
+                    
+                    if (isExactMatch || isMaterialTest) {
+                        slotDiv.classList.add('border-primary', 'border-solid', 'scale-105');
+                    }
+                }
+            });
+        }
+
+        // Snap component logic
+        function snapComponentToSlot(type, slotId) {
+            const slot = LEVELS[currentLevelIndex].slots.find(s => s.id === slotId);
+            if (!slot) return;
+
+            // Compatibility check
+            const isMaterialTest = slot.type === 'material' && ['nail', 'coin', 'ruler', 'eraser', 'motor', 'buzzer', 'paperclip', 'wood'].includes(type);
+            const isExactMatch = slot.type === type;
+            const isAnySlot = slot.type === 'any';
+
+            if (!isExactMatch && !isMaterialTest && !isAnySlot) {
+                playErrorSound();
+                document.getElementById('sparky-bubble').innerText = `Kıvılcım: Ah! "${COMPONENT_META[type].name}" bileşenini "${slot.label}" yuvasına yerleştiremezsin!`;
+                return;
+            }
+
+            playBeep(480, 'sine', 0.08);
+            placedComponents[slotId] = type;
+            
+            // If it is switch, initialize its state
+            if (type === 'switch') {
+                switchStates[slotId] = 'open';
+            }
+            if (type === 'rheostat') {
+                rheostatValues[slotId] = 2.5;
+            }
+
+            // Update inventory list dynamically
+            drawInventory();
+
+            selectedInventoryItem = null;
+
+            // Remove scale highlighting from slots
+            document.querySelectorAll('[id^="slot_"]').forEach(el => {
+                el.classList.remove('border-primary', 'border-solid', 'scale-105', 'bg-slate-800/40');
+            });
+
+            // Re-render the slot with placed component graphics and nodes
+            renderPlacedComponent(slotId, type);
+            
+            // Reset simulation if running
+            if (isSimulating) toggleSimulation();
+        }
+
+        // Render Placed component
+        function renderPlacedComponent(slotId, type) {
+            const slotDiv = document.getElementById(slotId);
+            slotDiv.innerHTML = '';
+            slotDiv.className = "absolute comic-border bg-slate-900/95 rounded-xl transition-all duration-200 pointer-events-auto z-30 flex items-center justify-center p-2";
+            slotDiv.style.borderStyle = "solid";
+
+            // Set size dynamically depending on type
+            if (type === 'battery') {
+                slotDiv.style.width = '160px';
+                slotDiv.style.height = '100px';
+            } else if (type === 'bulb') {
+                slotDiv.style.width = '120px';
+                slotDiv.style.height = '120px';
+            } else if (type === 'switch') {
+                slotDiv.style.width = '120px';
+                slotDiv.style.height = '100px';
+            } else if (type === 'voltmeter' || type === 'ammeter') {
+                slotDiv.style.width = '120px';
+                slotDiv.style.height = '110px';
+            } else if (type === 'resistor' || type === 'rheostat') {
+                slotDiv.style.width = '130px';
+                slotDiv.style.height = '90px';
+            } else {
+                slotDiv.style.width = '130px';
+                slotDiv.style.height = '110px';
+            }
+            
+            // Double click to remove component in any level
+            slotDiv.ondblclick = (e) => {
+                e.stopPropagation();
+                removeComponentFromSlot(slotId);
+            };
+
+            // Component base size and SVG render
+            let innerHTML = '';
+            if (type === 'battery') {
+                innerHTML = COMPONENT_META.battery.getSVG(slotId);
+            } else if (type === 'bulb') {
+                innerHTML = COMPONENT_META.bulb.getSVG(slotId, 'off');
+            } else if (type === 'switch') {
+                const switchState = switchStates[slotId] || 'open';
+                innerHTML = COMPONENT_META.switch.getSVG(slotId, switchState);
+            } else if (type === 'rheostat') {
+                const val = rheostatValues[slotId] || 2.5;
+                innerHTML = COMPONENT_META.rheostat.getSVG(slotId, val);
+            } else if (type === 'motor') {
+                innerHTML = COMPONENT_META.motor.getSVG(slotId, 'off');
+            } else if (type === 'buzzer') {
+                innerHTML = COMPONENT_META.buzzer.getSVG(slotId, 'off');
+            } else if (type === 'ammeter') {
+                innerHTML = COMPONENT_META.ammeter.getSVG(slotId, 0);
+            } else if (type === 'voltmeter') {
+                innerHTML = COMPONENT_META.voltmeter.getSVG(slotId, 0);
+            } else { // Conductor / Insulator Material
+                innerHTML = COMPONENT_META[type].getSVG();
+            }
+
+            slotDiv.innerHTML = innerHTML;
+
+            // Bind click handler for interactive switch
+            if (type === 'switch') {
+                slotDiv.onclick = (e) => {
+                    if (isClickWiringActive && selectedNodeForWiring) {
+                        handleAutoWireToSlot(slotId);
+                        return;
+                    }
+                    playClickSound();
+                    switchStates[slotId] = switchStates[slotId] === 'open' ? 'closed' : 'open';
+                    slotDiv.innerHTML = COMPONENT_META.switch.getSVG(slotId, switchStates[slotId]);
+                    if (isSimulating) {
+                        runCircuitAnalysis(false); // real-time update
+                    }
+                };
+            }
+
+            // If it is rheostat, add range input slider
+            if (type === 'rheostat') {
+                if (!rheostatValues[slotId]) rheostatValues[slotId] = 2.5;
+                const slider = document.createElement('input');
+                slider.type = 'range';
+                slider.min = '0.1';
+                slider.max = '5.0';
+                slider.step = '0.1';
+                slider.value = rheostatValues[slotId];
+                slider.className = "absolute bottom-1 left-2 right-2 z-50 accent-primary h-1 bg-slate-700 rounded-lg appearance-none cursor-pointer";
+                slider.oninput = (e) => {
+                    e.stopPropagation();
+                    const val = parseFloat(e.target.value);
+                    rheostatValues[slotId] = val;
+                    const svgContainer = slotDiv.querySelector('svg');
+                    if (svgContainer) {
+                        svgContainer.outerHTML = COMPONENT_META.rheostat.getSVG(slotId, val);
+                    }
+                    if (isSimulating) {
+                        runCircuitAnalysis(false); // update live simulation
+                    }
+                };
+                slider.onmousedown = (e) => e.stopPropagation();
+                slider.ontouchstart = (e) => e.stopPropagation();
+                slider.onclick = (e) => e.stopPropagation();
+                slotDiv.appendChild(slider);
+            }
+
+            // Draw Terminal Nodes for connections
+            const slotMeta = LEVELS[currentLevelIndex].slots.find(s => s.id === slotId);
+            const w = slotDiv.offsetWidth;
+            const h = slotDiv.offsetHeight;
+
+            // Clear old nodes first
+            slotDiv.querySelectorAll('.terminal-node').forEach(el => el.remove());
+
+            // If a component is placed, we can override term.dx, term.dy based on component meta
+            const placedType = placedComponents[slotId];
+            let terminalsToDraw = slotMeta.terminals;
+            if (placedType && COMPONENT_META[placedType] && COMPONENT_META[placedType].terminals) {
+                terminalsToDraw = slotMeta.terminals.map((t, idx) => {
+                    const defaultTerm = COMPONENT_META[placedType].terminals[idx];
+                    return {
+                        id: t.id,
+                        label: defaultTerm ? defaultTerm.label : t.label,
+                        dx: defaultTerm ? defaultTerm.dx : t.dx,
+                        dy: defaultTerm ? defaultTerm.dy : t.dy
+                    };
+                });
+            }
+
+            terminalsToDraw.forEach(term => {
+                const node = document.createElement('div');
+                node.id = `node_${term.id}`;
+                node.className = "absolute w-6 h-6 rounded-full border-2 border-black bg-primary flex items-center justify-center text-[10px] font-bold text-blueprint cursor-crosshair z-40 circuit-node-pulse transform -translate-x-1/2 -translate-y-1/2 hover:scale-125 active:scale-95 select-none terminal-node transition-all duration-150";
+                
+                // Position relative to parent
+                node.style.left = `calc(50% + ${term.dx}px)`;
+                node.style.top = `calc(50% + ${term.dy}px)`;
+                
+                if (term.label) {
+                    node.innerHTML = `<span>${term.label}<\/span>`;
+                }
+
+                // Wire drawing event listeners (Drag & Click support)
+                node.onmousedown = (e) => { e.stopPropagation(); startDrawingWire(term.id, e); };
+                node.ontouchstart = (e) => { e.stopPropagation(); startDrawingWire(term.id, e); };
+                node.onclick = (e) => { e.stopPropagation(); handleTerminalClick(term.id, e); };
+
+                slotDiv.appendChild(node);
+            });
+        }
+
+        // Draw wire handlers
+        function getTerminalCoords(nodeId) {
+            const el = document.getElementById(`node_${nodeId}`);
+            if (!el) return { x: 0, y: 0 };
+            const rect = el.getBoundingClientRect();
+            const svgEl = document.getElementById('wire-svg');
+            const svgRect = svgEl.getBoundingClientRect();
+            
+            return {
+                x: rect.left + rect.width / 2 - svgRect.left,
+                y: rect.top + rect.height / 2 - svgRect.top
+            };
+        }
+
+        // Snap assistant algorithm: snaps to component slot bounding area and chooses optimal terminal
+        function findCloseSnapNode(x, y) {
+            const lvl = LEVELS[currentLevelIndex];
+            const dragFromMeta = getTerminalMeta(drawingWireFrom);
+            if (!dragFromMeta) return null;
+
+            const svgEl = document.getElementById('wire-svg');
+            const svgRect = svgEl.getBoundingClientRect();
+            
+            let bestSlotId = null;
+            let minSlotDist = Infinity;
+
+            for (let slot of lvl.slots) {
+                // Cannot snap to terminals on the same component
+                if (slot.id === dragFromMeta.slotId) continue;
+                
+                // Only snap to components that are placed on the canvas
+                if (!placedComponents[slot.id]) continue;
+                
+                const slotEl = document.getElementById(slot.id);
+                if (!slotEl) continue;
+                
+                const rect = slotEl.getBoundingClientRect();
+                const slotX = rect.left + rect.width / 2 - svgRect.left;
+                const slotY = rect.top + rect.height / 2 - svgRect.top;
+                
+                const dx = slotX - x;
+                const dy = slotY - y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                
+                // Snap helper: if cursor is within 90px of component center, lock onto this component
+                if (dist < 90) {
+                    if (dist < minSlotDist) {
+                        minSlotDist = dist;
+                        bestSlotId = slot.id;
+                    }
+                }
+            }
+
+            if (bestSlotId) {
+                // Return optimal target terminal on the selected component
+                return getBestTargetTerminal(drawingWireFrom, bestSlotId);
+            }
+            
+            return null;
+        }
+
+        function startDrawingWire(terminalId, event) {
+            if (isClickWiringActive) return; // Ignore drag start if in click-to-connect mode
+            event.stopPropagation();
+            if (event.type === 'touchstart') {
+                event.preventDefault();
+            }
+            
+            // Disable permanent wire hitboxes during active drawing to prevent click blocking
+            document.getElementById('wires-group').style.pointerEvents = 'none';
+
+            drawingWireFrom = terminalId;
+            isDrawingWire = true;
+            hasDraggedWire = false;
+            
+            const clientX = event.clientX || (event.touches ? event.touches[0].clientX : 0);
+            const clientY = event.clientY || (event.touches ? event.touches[0].clientY : 0);
+            wireDragStartX = clientX;
+            wireDragStartY = clientY;
+
+            const startCoords = getTerminalCoords(terminalId);
+            const tempPath = document.getElementById('temp-wire-path');
+            tempPath.classList.remove('hidden');
+            tempPath.setAttribute('d', `M ${startCoords.x} ${startCoords.y} L ${startCoords.x} ${startCoords.y}`);
+
+            // Highlight all possible destination terminals in green
+            highlightCompatibleTerminals(terminalId);
+
+            // Bind global tracking events
+            document.addEventListener('mousemove', dragWire);
+            document.addEventListener('mouseup', stopDrawingWire);
+            document.addEventListener('touchmove', dragWireTouch, { passive: false });
+            document.addEventListener('touchend', stopDrawingWireTouch);
+        }
+
+        function dragWire(e) {
+            if (!isDrawingWire) return;
+            
+            const dx = e.clientX - wireDragStartX;
+            const dy = e.clientY - wireDragStartY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            
+            if (dist > 6) {
+                hasDraggedWire = true;
+            }
+            
+            if (!hasDraggedWire) return;
+            
+            const svgEl = document.getElementById('wire-svg');
+            const svgRect = svgEl.getBoundingClientRect();
+            
+            const curX = e.clientX - svgRect.left;
+            const curY = e.clientY - svgRect.top;
+            
+            updateTempWire(curX, curY);
+        }
+
+        function dragWireTouch(e) {
+            if (!isDrawingWire) return;
+            e.preventDefault();
+            const touch = e.touches[0];
+            
+            const dx = touch.clientX - wireDragStartX;
+            const dy = touch.clientY - wireDragStartY;
+            const dist = Math.sqrt(dx * dx + dy * dy);
+            
+            if (dist > 6) {
+                hasDraggedWire = true;
+            }
+            
+            if (!hasDraggedWire) return;
+            
+            const svgEl = document.getElementById('wire-svg');
+            const svgRect = svgEl.getBoundingClientRect();
+            
+            const curX = touch.clientX - svgRect.left;
+            const curY = touch.clientY - svgRect.top;
+            
+            updateTempWire(curX, curY);
+        }
+
+        function updateTempWire(targetX, targetY) {
+            const startCoords = getTerminalCoords(drawingWireFrom);
+            const tempPath = document.getElementById('temp-wire-path');
+            
+            // Check snap helper target
+            const snapNodeId = findCloseSnapNode(targetX, targetY);
+            let endX = targetX;
+            let endY = targetY;
+            
+            // Remove previous snap style if targets changed
+            if (activeSnapNodeId && activeSnapNodeId !== snapNodeId) {
+                const prevEl = document.getElementById(`node_${activeSnapNodeId}`);
+                if (prevEl) prevEl.classList.remove('bg-green-400', 'scale-125', 'border-white', 'shadow-[0_0_15px_#4ade80]');
+            }
+            
+            if (snapNodeId) {
+                activeSnapNodeId = snapNodeId;
+                const snapCoords = getTerminalCoords(snapNodeId);
+                endX = snapCoords.x;
+                endY = snapCoords.y;
+                
+                // Set green glow snap styling on target node
+                const snapEl = document.getElementById(`node_${snapNodeId}`);
+                if (snapEl) snapEl.classList.add('bg-green-400', 'scale-125', 'border-white', 'shadow-[0_0_15px_#4ade80]');
+                
+                if (isClickWiringActive) {
+                    tempPath.setAttribute('stroke', '#4ade80'); // Turn green when snapped
+                }
+            } else {
+                activeSnapNodeId = null;
+                if (isClickWiringActive) {
+                    tempPath.setAttribute('stroke', '#fbbf24'); // Yellow/Amber when not snapped
+                }
+            }
+            
+            // Calculate curve offset perpendicular to the line vector based on wire index to prevent overlap
+            const dx = endX - startCoords.x;
+            const dy = endY - startCoords.y;
+            const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+            
+            const nx = -dy / dist;
+            const ny = dx / dist;
+
+            const wireIndex = wires.length; // use length to match final index
+            const sign = (wireIndex % 2 === 0) ? 1 : -1;
+            const baseOffset = 35 + Math.floor(wireIndex / 2) * 20;
+            const offsetVal = baseOffset * sign;
+
+            const cp1x = startCoords.x + dx * 0.25 + nx * offsetVal;
+            const cp1y = startCoords.y + dy * 0.25 + ny * offsetVal;
+            const cp2x = startCoords.x + dx * 0.75 + nx * offsetVal;
+            const cp2y = startCoords.y + dy * 0.75 + ny * offsetVal;
+            
+            tempPath.setAttribute('d', `M ${startCoords.x} ${startCoords.y} C ${cp1x} ${cp1y} ${cp2x} ${cp2y} ${endX} ${endY}`);
+        }
+
+        function stopDrawingWire(e) {
+            if (!isDrawingWire) return;
+            const targetEl = document.elementFromPoint(e.clientX, e.clientY);
+            finalizeWire(targetEl);
+        }
+
+        function stopDrawingWireTouch(e) {
+            if (!isDrawingWire) return;
+            const touch = e.changedTouches[0];
+            const targetEl = document.elementFromPoint(touch.clientX, touch.clientY);
+            finalizeWire(targetEl);
+        }
+
+        function finalizeWire(targetEl) {
+            isDrawingWire = false;
+            document.getElementById('temp-wire-path').classList.add('hidden');
+            
+            // Re-enable permanent wire hitboxes
+            document.getElementById('wires-group').style.pointerEvents = 'auto';
+
+            // Cleanup event listeners
+            document.removeEventListener('mousemove', dragWire);
+            document.removeEventListener('mouseup', stopDrawingWire);
+            document.removeEventListener('touchmove', dragWireTouch);
+            document.removeEventListener('touchend', stopDrawingWireTouch);
+
+            // Clear green highlights
+            clearTerminalHighlights();
+
+            // Clear snap targeted state
+            if (activeSnapNodeId) {
+                const snapEl = document.getElementById(`node_${activeSnapNodeId}`);
+                if (snapEl) snapEl.classList.remove('bg-green-400', 'scale-125', 'border-white', 'shadow-[0_0_15px_#4ade80]');
+            }
+
+            // Click check: If they didn't drag the mouse, cancel drag-snap and let the click handler run
+            if (!hasDraggedWire) {
+                activeSnapNodeId = null;
+                return;
+            }
+
+            // Flag preventClick for click-to-connect interference prevention
+            preventClickFlag = true;
+            setTimeout(() => { preventClickFlag = false; }, 120);
+
+            let targetNodeId = activeSnapNodeId;
+            activeSnapNodeId = null;
+
+            // Fallback to elementFromPoint if snap didn't activate
+            if (!targetNodeId && targetEl) {
+                const nodeElement = targetEl.classList.contains('terminal-node') ? targetEl : targetEl.closest('.terminal-node');
+                if (nodeElement) {
+                    targetNodeId = nodeElement.id.replace('node_', '');
+                }
+            }
+
+            if (targetNodeId) {
+                const fromTerm = getTerminalMeta(drawingWireFrom);
+                const toTerm = getTerminalMeta(targetNodeId);
+
+                if (drawingWireFrom === targetNodeId) {
+                    return; // Same node
+                }
+                if (fromTerm.slotId === toTerm.slotId) {
+                    playErrorSound();
+                    document.getElementById('sparky-bubble').innerText = "Kıvılcım: Kendi üzerindeki kutupları bağlayamazsın! Farklı bileşenler arasında bir köprü kurmalısın.";
+                    return;
+                }
+
+                // Check duplicate wires
+                const duplicate = wires.find(w => 
+                    (w.from === drawingWireFrom && w.to === targetNodeId) ||
+                    (w.from === targetNodeId && w.to === drawingWireFrom)
+                );
+                if (duplicate) return;
+
+                // Success connection
+                playBeep(520, 'triangle', 0.05);
+                wireCounter++;
+                wires.push({
+                    id: `wire_${wireCounter}`,
+                    from: drawingWireFrom,
+                    to: targetNodeId
+                });
+
+                updateWiresDisplay();
+                if (isSimulating) {
+                    runCircuitAnalysis(false);
+                }
+            }
+        }
+
+        // Click-to-Connect wiring mechanic implementation
+        function handleTerminalClick(terminalId, event) {
+            event.stopPropagation();
+            event.preventDefault();
+            
+            if (preventClickFlag) return; // ignore click trigger if released from drag
+
+            if (!selectedNodeForWiring) {
+                // Select first node
+                playClickSound();
+                selectedNodeForWiring = terminalId;
+                
+                // Add yellow glow styling
+                const el = document.getElementById(`node_${terminalId}`);
+                if (el) {
+                    el.classList.add('ring-4', 'ring-amber-400', 'bg-amber-200');
+                }
+                
+                highlightCompatibleTerminals(terminalId);
+                document.getElementById('sparky-bubble').innerText = "Kıvılcım: Bağlantıyı kurmak için şimdi diğer bileşenin terminal ucuna tıkla!";
+                
+                // Start tracking for preview wire following mouse
+                startClickWiring(terminalId);
+            } else {
+                // Select second node
+                const fromTerm = getTerminalMeta(selectedNodeForWiring);
+                const toTerm = getTerminalMeta(terminalId);
+                
+                if (selectedNodeForWiring === terminalId) {
+                    // Canceled selection
+                    playClickSound();
+                    cancelWiringSelection();
+                    return;
+                }
+                
+                if (fromTerm.slotId === toTerm.slotId) {
+                    playErrorSound();
+                    document.getElementById('sparky-bubble').innerText = "Kıvılcım: Aynı bileşenin iki ucunu birbirine bağlayamazsın!";
+                    cancelWiringSelection();
+                    return;
+                }
+                
+                // Check duplicate connection
+                const duplicate = wires.find(w => 
+                    (w.from === selectedNodeForWiring && w.to === terminalId) ||
+                    (w.from === terminalId && w.to === selectedNodeForWiring)
+                );
+                
+                if (!duplicate) {
+                    playBeep(520, 'triangle', 0.05);
+                    wireCounter++;
+                    wires.push({
+                        id: `wire_${wireCounter}`,
+                        from: selectedNodeForWiring,
+                        to: terminalId
+                    });
+                    updateWiresDisplay();
+                    if (isSimulating) {
+                        runCircuitAnalysis(false);
+                    }
+                }
+                cancelWiringSelection();
+            }
+        }
+
+        function cancelWiringSelection() {
+            selectedNodeForWiring = null;
+            clearTerminalHighlights();
+            stopClickWiring();
+            const lvl = LEVELS[currentLevelIndex];
+            document.getElementById('sparky-bubble').innerText = lvl.hint;
+        }
+
+        // Automatic terminal assignment and non-overlapping connection routing logic
+        function getBestTargetTerminal(fromNodeId, targetSlotId) {
+            const startCoords = getTerminalCoords(fromNodeId);
+            const slot = LEVELS[currentLevelIndex].slots.find(s => s.id === targetSlotId);
+            if (!slot || !slot.terminals || slot.terminals.length === 0) return null;
+
+            let bestTermId = null;
+            let minCost = Infinity;
+
+            slot.terminals.forEach(term => {
+                const termCoords = getTerminalCoords(term.id);
+                const dx = termCoords.x - startCoords.x;
+                const dy = termCoords.y - startCoords.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+
+                // Count existing wires connected to this terminal
+                const wireCount = wires.filter(w => w.from === term.id || w.to === term.id).length;
+
+                // Check if this terminal is already connected directly to the starting terminal
+                const alreadyConnectedDirectly = wires.some(w => 
+                    (w.from === fromNodeId && w.to === term.id) ||
+                    (w.from === term.id && w.to === fromNodeId)
+                );
+
+                const directPenalty = alreadyConnectedDirectly ? 5000 : 0;
+
+                // Cost function: prioritize free/unconnected terminals, then geometrical proximity
+                const cost = dist + wireCount * 1000 + directPenalty;
+
+                if (cost < minCost) {
+                    minCost = cost;
+                    bestTermId = term.id;
+                }
+            });
+
+            return bestTermId;
+        }
+
+        function handleAutoWireToSlot(slotId) {
+            if (!isClickWiringActive || !selectedNodeForWiring) return;
+            const targetTermId = getBestTargetTerminal(selectedNodeForWiring, slotId);
+            if (targetTermId) {
+                const fromTerm = getTerminalMeta(selectedNodeForWiring);
+                const toTerm = getTerminalMeta(targetTermId);
+                
+                if (fromTerm.slotId === toTerm.slotId) {
+                    playErrorSound();
+                    document.getElementById('sparky-bubble').innerText = "Kıvılcım: Aynı bileşenin iki ucunu birbirine bağlayamazsın!";
+                    cancelWiringSelection();
+                    return;
+                }
+                
+                // Check duplicate connection
+                const duplicate = wires.find(w => 
+                    (w.from === selectedNodeForWiring && w.to === targetTermId) ||
+                    (w.from === targetTermId && w.to === selectedNodeForWiring)
+                );
+                
+                if (!duplicate) {
+                    playBeep(520, 'triangle', 0.05);
+                    wireCounter++;
+                    wires.push({
+                        id: `wire_${wireCounter}`,
+                        from: selectedNodeForWiring,
+                        to: targetTermId
+                    });
+                    updateWiresDisplay();
+                    if (isSimulating) {
+                        runCircuitAnalysis(false);
+                    }
+                }
+                cancelWiringSelection();
+            }
+        }
+
+        // Click-to-Connect wiring preview helper functions
+        function startClickWiring(terminalId) {
+            isClickWiringActive = true;
+            drawingWireFrom = terminalId;
+            
+            // Disable permanent wire hitboxes during active drawing to prevent click blocking
+            document.getElementById('wires-group').style.pointerEvents = 'none';
+            
+            const tempPath = document.getElementById('temp-wire-path');
+            tempPath.classList.remove('hidden');
+            tempPath.setAttribute('stroke', '#fbbf24'); // Amber/yellow wire
+            tempPath.setAttribute('stroke-dasharray', '8, 6'); // Dashed style for preview
+            
+            document.addEventListener('mousemove', trackClickWiringMouse);
+            document.addEventListener('touchmove', trackClickWiringTouch, { passive: false });
+            
+            // Defer click listener to prevent immediate cancel from current click event propagation
+            setTimeout(() => {
+                document.addEventListener('click', cancelClickWiringOutside);
+            }, 50);
+        }
+
+        function stopClickWiring() {
+            isClickWiringActive = false;
+            drawingWireFrom = null;
+            
+            // Re-enable permanent wire hitboxes
+            document.getElementById('wires-group').style.pointerEvents = 'auto';
+            
+            const tempPath = document.getElementById('temp-wire-path');
+            tempPath.classList.add('hidden');
+            tempPath.removeAttribute('stroke-dasharray');
+            tempPath.setAttribute('stroke', '#ffb77b'); // reset to default
+            
+            document.removeEventListener('mousemove', trackClickWiringMouse);
+            document.removeEventListener('touchmove', trackClickWiringTouch);
+            document.removeEventListener('click', cancelClickWiringOutside);
+            
+            if (activeSnapNodeId) {
+                const snapEl = document.getElementById(`node_${activeSnapNodeId}`);
+                if (snapEl) snapEl.classList.remove('bg-green-400', 'scale-125', 'border-white', 'shadow-[0_0_15px_#4ade80]');
+                activeSnapNodeId = null;
+            }
+        }
+
+        function trackClickWiringMouse(e) {
+            if (!isClickWiringActive) return;
+            const svgEl = document.getElementById('wire-svg');
+            const svgRect = svgEl.getBoundingClientRect();
+            const curX = e.clientX - svgRect.left;
+            const curY = e.clientY - svgRect.top;
+            updateTempWire(curX, curY);
+        }
+
+        function trackClickWiringTouch(e) {
+            if (!isClickWiringActive) return;
+            const touch = e.touches[0];
+            const svgEl = document.getElementById('wire-svg');
+            const svgRect = svgEl.getBoundingClientRect();
+            const curX = touch.clientX - svgRect.left;
+            const curY = touch.clientY - svgRect.top;
+            updateTempWire(curX, curY);
+        }
+
+        function cancelClickWiringOutside(e) {
+            if (!isClickWiringActive) return;
+            if (e.target.classList.contains('terminal-node') || e.target.closest('.terminal-node')) {
+                return;
+            }
+            playClickSound();
+            cancelWiringSelection();
+        }
+
+        function highlightCompatibleTerminals(startNodeId) {
+            const startMeta = getTerminalMeta(startNodeId);
+            const lvl = LEVELS[currentLevelIndex];
+            
+            lvl.slots.forEach(slot => {
+                if (slot.id !== startMeta.slotId && placedComponents[slot.id]) {
+                    slot.terminals.forEach(term => {
+                        const el = document.getElementById(`node_${term.id}`);
+                        if (el) {
+                            el.classList.add('ring-4', 'ring-green-400', 'ring-opacity-80');
+                        }
+                    });
+                }
+            });
+        }
+
+        function clearTerminalHighlights() {
+            document.querySelectorAll('.terminal-node').forEach(el => {
+                el.classList.remove('ring-4', 'ring-green-400', 'ring-opacity-80', 'ring-amber-400', 'bg-amber-200');
+            });
+        }
+
+        function getTerminalMeta(nodeId) {
+            const lvl = LEVELS[currentLevelIndex];
+            for (let s of lvl.slots) {
+                const t = s.terminals.find(term => term.id === nodeId);
+                if (t) return { slotId: s.id, termId: nodeId };
+            }
+            return null;
+        }
+
+        // Draw and update wires with Bezier curves, wide hitboxes, and midpoint delete buttons
+        function updateWiresDisplay() {
+            const group = document.getElementById('wires-group');
+            group.innerHTML = '';
+
+            wires.forEach(w => {
+                const start = getTerminalCoords(w.from);
+                const end = getTerminalCoords(w.to);
+
+                // Calculate curve offset perpendicular to the line vector based on wire index to prevent overlap
+                const dx = end.x - start.x;
+                const dy = end.y - start.y;
+                const dist = Math.sqrt(dx * dx + dy * dy) || 1;
+
+                const nx = -dy / dist;
+                const ny = dx / dist;
+
+                const wireIndex = wires.indexOf(w);
+                const sign = (wireIndex % 2 === 0) ? 1 : -1;
+                const baseOffset = 35 + Math.floor(wireIndex / 2) * 20;
+                const offsetVal = baseOffset * sign;
+
+                const cp1x = start.x + dx * 0.25 + nx * offsetVal;
+                const cp1y = start.y + dy * 0.25 + ny * offsetVal;
+                const cp2x = start.x + dx * 0.75 + nx * offsetVal;
+                const cp2y = start.y + dy * 0.75 + ny * offsetVal;
+                
+                const pathStr = `M ${start.x} ${start.y} C ${cp1x} ${cp1y} ${cp2x} ${cp2y} ${end.x} ${end.y}`;
+                
+                // Midpoint calculation for delete overlay placement
+                const midX = 0.125 * start.x + 0.375 * cp1x + 0.375 * cp2x + 0.125 * end.x;
+                const midY = 0.125 * start.y + 0.375 * cp1y + 0.375 * cp2y + 0.125 * end.y;
+
+                // Group wrapper for simple CSS hover management
+                const wireGroup = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                wireGroup.setAttribute('class', 'group cursor-pointer');
+
+                // 1. Transparent 24px wide clickable hitbox path
+                const hitbox = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                hitbox.setAttribute('d', pathStr);
+                hitbox.setAttribute('stroke', 'transparent');
+                hitbox.setAttribute('stroke-width', '24');
+                hitbox.setAttribute('fill', 'none');
+                hitbox.setAttribute('class', 'pointer-events-auto');
+                hitbox.onclick = (e) => {
+                    e.stopPropagation();
+                    deleteWire(w.id);
+                };
+
+                // 2. Comic outline shadow path (turns red on group hover)
+                const outline = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                outline.setAttribute('d', pathStr);
+                outline.setAttribute('stroke', '#000000');
+                outline.setAttribute('stroke-width', '8');
+                outline.setAttribute('fill', 'none');
+                outline.setAttribute('stroke-linecap', 'round');
+                outline.setAttribute('class', 'group-hover:stroke-red-600 transition-colors duration-150');
+
+                // 3. Copper copper core line
+                const line = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                line.setAttribute('d', pathStr);
+                line.setAttribute('stroke', '#B87333');
+                line.setAttribute('stroke-width', '4');
+                line.setAttribute('fill', 'none');
+                line.setAttribute('stroke-linecap', 'round');
+                line.setAttribute('class', 'group-hover:stroke-red-400 transition-colors duration-150');
+
+                // 4. Electron flow overlay path
+                const flow = document.createElementNS("http://www.w3.org/2000/svg", "path");
+                flow.id = `flow_${w.id}`;
+                flow.setAttribute('d', pathStr);
+                flow.setAttribute('stroke', '#ffea7b');
+                flow.setAttribute('stroke-width', '4');
+                flow.setAttribute('fill', 'none');
+                flow.setAttribute('stroke-linecap', 'round');
+                flow.setAttribute('class', 'hidden');
+
+                // 5. Scissor delete button group overlay
+                const delBtn = document.createElementNS("http://www.w3.org/2000/svg", "g");
+                delBtn.setAttribute('class', 'opacity-0 group-hover:opacity-100 transition-opacity duration-150 pointer-events-auto');
+                delBtn.onclick = (e) => {
+                    e.stopPropagation();
+                    deleteWire(w.id);
+                };
+
+                const delCircle = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+                delCircle.setAttribute('cx', midX);
+                delCircle.setAttribute('cy', midY);
+                delCircle.setAttribute('r', '11');
+                delCircle.setAttribute('fill', '#ef4444'); // Red cut button
+                delCircle.setAttribute('stroke', '#000000');
+                delCircle.setAttribute('stroke-width', '2');
+                delCircle.setAttribute('class', 'hover:scale-125 transition-transform duration-100 origin-center');
+                delCircle.style.transformOrigin = `${midX}px ${midY}px`;
+
+                const delText = document.createElementNS("http://www.w3.org/2000/svg", "text");
+                delText.setAttribute('x', midX);
+                delText.setAttribute('y', midY + 4);
+                delText.setAttribute('fill', '#ffffff');
+                delText.setAttribute('font-size', '13');
+                delText.setAttribute('font-family', 'sans-serif');
+                delText.setAttribute('font-weight', 'bold');
+                delText.setAttribute('text-anchor', 'middle');
+                delText.setAttribute('class', 'select-none pointer-events-none');
+                delText.textContent = '×';
+
+                delBtn.appendChild(delCircle);
+                delBtn.appendChild(delText);
+
+                // Assemble SVG elements
+                wireGroup.appendChild(outline);
+                wireGroup.appendChild(line);
+                wireGroup.appendChild(flow);
+                wireGroup.appendChild(hitbox);
+                wireGroup.appendChild(delBtn);
+
+                group.appendChild(wireGroup);
+            });
+        }
+
+        // Delete a wire
+        function deleteWire(wireId) {
+            playBeep(300, 'sine', 0.05);
+            wires = wires.filter(w => w.id !== wireId);
+            updateWiresDisplay();
+            if (isSimulating) {
+                runCircuitAnalysis(false);
+            }
+        }
+
+        // Clear all wires
+        function clearWires() {
+            if (wires.length === 0) return;
+            playBeep(250, 'sine', 0.1);
+            wires = [];
+            updateWiresDisplay();
+            if (isSimulating) {
+                runCircuitAnalysis(false);
+            }
+        }
+
+        // Reset level (clear canvas slots & return items to bag)
+        function resetLevel() {
+            loadLevel(currentLevelIndex);
+        }
+
+        // Toggle Simulation active/inactive
+        function toggleSimulation() {
+            playClickSound();
+            const pBtn = document.getElementById('power-btn');
+            
+            if (!isSimulating) {
+                isSimulating = true;
+                pBtn.classList.replace('bg-secondary', 'bg-red-600');
+                pBtn.classList.replace('text-on-secondary', 'text-white');
+                pBtn.querySelector('span:last-child').textContent = 'DEVREYİ KES!';
+                pBtn.querySelector('.material-symbols-outlined').textContent = 'stop';
+                
+                runCircuitAnalysis(true);
+            } else {
+                isSimulating = false;
+                pBtn.classList.replace('bg-red-600', 'bg-secondary');
+                pBtn.classList.replace('text-white', 'text-on-secondary');
+                pBtn.querySelector('span:last-child').textContent = 'DEVREYİ BAĞLA!';
+                pBtn.querySelector('.material-symbols-outlined').textContent = 'bolt';
+                
+                // Reset visual glowing states
+                turnOffBulbs();
+                stopElectronFlow();
+                updateAnalysisPanel('idle');
+            }
+        }
+
+        function turnOffBulbs() {
+            // Find all bulbs on canvas and set to off
+            const lvl = LEVELS[currentLevelIndex];
+            lvl.slots.forEach(slot => {
+                if (placedComponents[slot.id] === 'bulb') {
+                    const el = document.getElementById(slot.id);
+                    if (el) el.innerHTML = COMPONENT_META.bulb.getSVG(slot.id, 'off');
+                }
+            });
+        }
+
+        function stopElectronFlow() {
+            wires.forEach(w => {
+                const el = document.getElementById(`flow_${w.id}`);
+                if (el) el.setAttribute('class', 'hidden');
+            });
+        }
+
+        // Graph circuit analyzer
+        function runCircuitAnalysis(triggerModal) {
+            const lvl = LEVELS[currentLevelIndex];
+            stopBuzzerSound(); // default off unless ringing
+            
+            // 1. Verify if battery is placed
+            let batterySlot = null;
+            for (let slot of lvl.slots) {
+                if (placedComponents[slot.id] === 'battery') {
+                    batterySlot = slot;
+                    break;
+                }
+            }
+            
+            if (!batterySlot) {
+                if (triggerModal) {
+                    playErrorSound();
+                    document.getElementById('sparky-bubble').innerText = "Kıvılcım: Devrede henüz bir güç kaynağı yok! Çantadan PİLİ yuvasına yerleştir.";
+                    showNotify('warning', '🔋 Güç Kaynağı Yok', 'Devrede elektrik akımı oluşturmak için en az bir adet PİL yerleştirmelisin.');
+                }
+                return;
+            }
+
+            // 2. Build DSU to find electrical nodes
+            const parent = {};
+            function find(i) {
+                if (!parent[i]) return i;
+                let root = i;
+                while (parent[root]) {
+                    root = parent[root];
+                }
+                let curr = i;
+                while (curr !== root) {
+                    let nxt = parent[curr];
+                    parent[curr] = root;
+                    curr = nxt;
+                }
+                return root;
+            }
+            function union(i, j) {
+                let rootI = find(i);
+                let rootJ = find(j);
+                if (rootI !== rootJ) {
+                    parent[rootI] = rootJ;
+                }
+            }
+
+            // Union wires
+            wires.forEach(w => {
+                union(w.from, w.to);
+            });
+
+            // Union closed switches
+            lvl.slots.forEach(slot => {
+                const type = placedComponents[slot.id];
+                if (type === 'switch' && switchStates[slot.id] === 'closed') {
+                    union(slot.terminals[0].id, slot.terminals[1].id);
+                }
+            });
+
+            // Union conductors in slots
+            lvl.slots.forEach(slot => {
+                const materialType = placedComponents[slot.id];
+                if (materialType) {
+                    const meta = COMPONENT_META[materialType];
+                    if (meta && meta.category === 'conductor') {
+                        union(slot.terminals[0].id, slot.terminals[1].id);
+                    }
+                }
+            });
+
+            // Union other batteries (acting as conductors)
+            lvl.slots.forEach(slot => {
+                if (batterySlot && slot.id !== batterySlot.id && placedComponents[slot.id] === 'battery') {
+                    union(slot.terminals[0].id, slot.terminals[1].id);
+                }
+            });
+
+            // Identify battery terminals and nodes
+            const batPos = batterySlot.terminals[0].id;
+            const batNeg = batterySlot.terminals[1].id;
+            const startNode = find(batPos);
+            const targetNode = find(batNeg);
+
+            // 3. Collect resistive components in current level
+            const resistiveComponents = [];
+            lvl.slots.forEach(slot => {
+                const type = placedComponents[slot.id];
+                if (!type) return;
+                
+                if (type === 'bulb') {
+                    resistiveComponents.push({
+                        id: slot.id,
+                        type: 'bulb',
+                        term1: slot.terminals[0].id,
+                        term2: slot.terminals[1].id,
+                        resistance: 1.0,
+                        current: 0
+                    });
+                } else if (type === 'resistor') {
+                    resistiveComponents.push({
+                        id: slot.id,
+                        type: 'resistor',
+                        term1: slot.terminals[0].id,
+                        term2: slot.terminals[1].id,
+                        resistance: 2.0,
+                        current: 0
+                    });
+                } else if (type === 'rheostat') {
+                    const rVal = rheostatValues[slot.id] || 2.5;
+                    resistiveComponents.push({
+                        id: slot.id,
+                        type: 'rheostat',
+                        term1: slot.terminals[0].id,
+                        term2: slot.terminals[1].id,
+                        resistance: rVal,
+                        current: 0
+                    });
+                } else if (type === 'motor') {
+                    resistiveComponents.push({
+                        id: slot.id,
+                        type: 'motor',
+                        term1: slot.terminals[0].id,
+                        term2: slot.terminals[1].id,
+                        resistance: 1.5,
+                        current: 0
+                    });
+                } else if (type === 'buzzer') {
+                    resistiveComponents.push({
+                        id: slot.id,
+                        type: 'buzzer',
+                        term1: slot.terminals[0].id,
+                        term2: slot.terminals[1].id,
+                        resistance: 1.5,
+                        current: 0
+                    });
+                } else if (type === 'voltmeter') {
+                    resistiveComponents.push({
+                        id: slot.id,
+                        type: 'voltmeter',
+                        term1: slot.terminals[0].id,
+                        term2: slot.terminals[1].id,
+                        resistance: 10000.0,
+                        current: 0
+                    });
+                } else if (type === 'ammeter') {
+                    resistiveComponents.push({
+                        id: slot.id,
+                        type: 'ammeter',
+                        term1: slot.terminals[0].id,
+                        term2: slot.terminals[1].id,
+                        resistance: 0.01,
+                        current: 0
+                    });
+                }
+            });
+
+            // 4. Trace loop paths and run circuit calculation
+            let shortCircuit = (startNode === targetNode && wires.length > 0);
+            let loopPaths = [];
+
+            if (!shortCircuit && placedComponents[batterySlot.id]) {
+                const visited = {};
+                function dfsPaths(currNode, destNode, currentPath) {
+                    if (currNode === destNode) {
+                        loopPaths.push([...currentPath]);
+                        return;
+                    }
+                    visited[currNode] = true;
+                    
+                    resistiveComponents.forEach(comp => {
+                        const u = find(comp.term1);
+                        const v = find(comp.term2);
+                        if (u === v) return; // shorted component
+                        
+                        let nextNode = null;
+                        if (u === currNode) nextNode = v;
+                        else if (v === currNode) nextNode = u;
+                        
+                        if (nextNode && !visited[nextNode]) {
+                            if (!currentPath.includes(comp)) {
+                                currentPath.push(comp);
+                                dfsPaths(nextNode, destNode, currentPath);
+                                currentPath.pop();
+                            }
+                        }
+                    });
+                    
+                    visited[currNode] = false;
+                }
+
+                dfsPaths(startNode, targetNode, []);
+            }
+
+            // Check if there's a short circuit bypass (a path with 0 resistance components)
+            // If there is any loopPath that contains NO bulbs, resistors, rheostats, motors, or buzzers:
+            let hasZeroResistancePath = false;
+            if (loopPaths.length > 0) {
+                loopPaths.forEach(path => {
+                    const hasLoad = path.some(c => ['bulb', 'resistor', 'rheostat', 'motor', 'buzzer', 'voltmeter'].includes(c.type));
+                    if (!hasLoad) {
+                        hasZeroResistancePath = true;
+                    }
+                });
+            }
+            if (hasZeroResistancePath) {
+                shortCircuit = true;
+            }
+
+            // 5. Handle open, short, and successful connection
+            if (shortCircuit) {
+                turnOffBulbs();
+                stopElectronFlow();
+                updateAnalysisPanel('short');
+                if (triggerModal) {
+                    playErrorSound();
+                    document.getElementById('sparky-bubble').innerText = "Kıvılcım: EYVAH! KISA DEVRE! Akım dirençsiz boş kabloyu tercih etti! Pil aşırı ısınabilir! Kabloları düzelt.";
+                    showNotify('warning', '⚡ Kısa Devre!', 'Akım alıcıları atlayarak doğrudan pilin kutuplarını birleştirdi! Kabloları alıcıların <strong>üzerinden geçecek<\/strong> şekilde bağla.');
+                }
+                return;
+            }
+
+            if (loopPaths.length === 0) {
+                turnOffBulbs();
+                stopElectronFlow();
+                updateAnalysisPanel('open');
+                if (triggerModal) {
+                    playErrorSound();
+                    
+                    // Hints for different levels
+                    if (lvl.id === 2 && switchStates['slot_switch'] === 'open') {
+                        document.getElementById('sparky-bubble').innerText = "Kıvılcım: Devre kurulmuş ama anahtar AÇIK! Üzerine tıklayarak anahtarı kapat.";
+                    } else if (lvl.id === 4 && placedComponents['slot_material'] && ['eraser', 'wood'].includes(placedComponents['slot_material'])) {
+                        const name = COMPONENT_META[placedComponents['slot_material']].name;
+                        document.getElementById('sparky-bubble').innerText = `Kıvılcım: "${name}" yalıtkandır ve elektrik akımını iletmez! Çantadan iletken bir nesne (demir ataş) koy.`;
+                    } else {
+                        document.getElementById('sparky-bubble').innerText = "Kıvılcım: Devre henüz tamamlanmadı! Akımın artı uçtan ampule ulaşıp eksi uca döneceği kapalı bir hat kur.";
+                    }
+                }
+                return;
+            }
+
+            // Calculate currents
+            loopPaths.forEach(path => {
+                const rPath = path.reduce((sum, comp) => sum + comp.resistance, 0);
+                const iPath = 1.5 / rPath;
+                path.forEach(comp => {
+                    comp.current += iPath;
+                });
+            });
+
+            // Identify active components
+            let activeBulbCount = 0;
+            let totalCurrent = 0;
+            let voltmeterReading = 0;
+            let isSeriesConnection = false;
+
+            // Check if level 3 series connection is used (single path containing both bulbs)
+            if (lvl.id === 3) {
+                let seriesPathExists = false;
+                loopPaths.forEach(p => {
+                    let hasBulb1 = p.some(c => c.id === 'slot_bulb1');
+                    let hasBulb2 = p.some(c => c.id === 'slot_bulb2');
+                    if (hasBulb1 && hasBulb2) {
+                        seriesPathExists = true;
+                    }
+                });
+                if (seriesPathExists) {
+                    isSeriesConnection = true;
+                }
+            }
+
+            // Render visual updates for active components
+            resistiveComponents.forEach(comp => {
+                const el = document.getElementById(comp.id);
+                if (!el) return;
+
+                if (comp.type === 'bulb') {
+                    if (comp.current > 0.6) {
+                        el.innerHTML = COMPONENT_META.bulb.getSVG(comp.id, 'glow');
+                        activeBulbCount++;
+                    } else if (comp.current > 0.05) {
+                        el.innerHTML = COMPONENT_META.bulb.getSVG(comp.id, 'dim');
+                        activeBulbCount++;
+                    } else {
+                        el.innerHTML = COMPONENT_META.bulb.getSVG(comp.id, 'off');
+                    }
+                } else if (comp.type === 'ammeter') {
+                    el.innerHTML = COMPONENT_META.ammeter.getSVG(comp.id, comp.current);
+                } else if (comp.type === 'voltmeter') {
+                    // Voltmeter voltage calculation: parallel to load or direct to battery
+                    const term1 = comp.term1;
+                    const term2 = comp.term2;
+                    const node1 = find(term1);
+                    const node2 = find(term2);
+                    
+                    if ((node1 === find(batPos) && node2 === find(batNeg)) || (node2 === find(batPos) && node1 === find(batNeg))) {
+                        voltmeterReading = 1.5;
+                    } else {
+                        // Parallel check
+                        let connectedComp = resistiveComponents.find(c => {
+                            if (c.id === comp.id) return false;
+                            let u = find(c.term1);
+                            let v = find(c.term2);
+                            return (u === node1 && v === node2) || (u === node2 && v === node1);
+                        });
+                        if (connectedComp) {
+                            voltmeterReading = connectedComp.current * connectedComp.resistance;
+                        }
+                    }
+                    el.innerHTML = COMPONENT_META.voltmeter.getSVG(comp.id, voltmeterReading);
+                } else if (comp.type === 'motor') {
+                    if (comp.current > 0.1) {
+                        el.innerHTML = COMPONENT_META.motor.getSVG(comp.id, 'on');
+                    } else {
+                        el.innerHTML = COMPONENT_META.motor.getSVG(comp.id, 'off');
+                    }
+                } else if (comp.type === 'buzzer') {
+                    if (comp.current > 0.1) {
+                        el.innerHTML = COMPONENT_META.buzzer.getSVG(comp.id, 'ring');
+                        startBuzzerSound();
+                    } else {
+                        el.innerHTML = COMPONENT_META.buzzer.getSVG(comp.id, 'off');
+                    }
+                }
+            });
+
+            // Calculate total current coming from battery positive terminal
+            loopPaths.forEach(path => {
+                // Find path current
+                const rPath = path.reduce((sum, comp) => sum + comp.resistance, 0);
+                totalCurrent += 1.5 / rPath;
+            });
+
+            // Collect visited nodes for wire animation
+            const visitedNodes = new Set();
+            visitedNodes.add(startNode);
+            visitedNodes.add(targetNode);
+            loopPaths.forEach(path => {
+                path.forEach(comp => {
+                    visitedNodes.add(find(comp.term1));
+                    visitedNodes.add(find(comp.term2));
+                });
+            });
+
+            // Animate wire electron flows
+            wires.forEach(w => {
+                const el = document.getElementById(`flow_${w.id}`);
+                if (el) {
+                    if (visitedNodes.has(find(w.from))) {
+                        el.setAttribute('class', isSeriesConnection ? 'electron-wire' : 'electron-wire-fast');
+                    } else {
+                        el.setAttribute('class', 'hidden');
+                    }
+                }
+            });
+
+            // Update live analysis panel
+            updateAnalysisPanel(
+                isSeriesConnection ? 'series' : 'parallel',
+                {
+                    current: totalCurrent,
+                    voltage: 1.5,
+                    connectionType: isSeriesConnection ? 'series' : (lvl.id === 3 ? 'parallel' : 'normal'),
+                    voltmeterReading: voltmeterReading,
+                    resistance: resistiveComponents.reduce((sum, comp) => sum + (comp.current > 0 ? comp.resistance : 0), 0),
+                    components: resistiveComponents
+                }
+            );
+
+            // Success validation checks
+            if (triggerModal) {
+                let success = false;
+                let message = "";
+
+                if (lvl.id === 1 && activeBulbCount > 0) {
+                    success = true;
+                    message = "Harika! Akımın dolanması için kapalı bir devre kurdun ve Kıvılcım elektronu sayesinde ampul ışıldadı! Bilim Şenliği'nin ilk lambası yandı!";
+                } else if (lvl.id === 2 && activeBulbCount > 0) {
+                    success = true;
+                    message = "Muhteşem! Devreye anahtarı ekledin ve şalteri kapatarak lambayı yaktın. Artık ışığı istediğin gibi kontrol edebilirsin!";
+                } else if (lvl.id === 3) {
+                    if (activeBulbCount === 2) {
+                        if (!isSeriesConnection) {
+                            success = true;
+                            message = "Mükemmel! İki ampulü de paralel bağladın! İki ampul de pilden gelen tam gücü alarak pırıl pırıl yanıyor. Şenlik alanımız ışıl ışıl oldu!";
+                        } else {
+                            document.getElementById('sparky-bubble').innerText = "Kıvılcım: Ampulleri seri bağladın! Direnç arttığı için akım yavaşladı ve ampuller sönük (orange/turuncu) yanıyor. Maksimum parlaklık için ampulleri paralel bağlamayı dene!";
+                            playBeep(260, 'triangle', 0.2);
+                        }
+                    }
+                } else if (lvl.id === 4) {
+                    const material = placedComponents['slot_material'];
+                    if (material && COMPONENT_META[material].category === 'conductor') {
+                        success = true;
+                        message = `Müthiş Keşif! "${COMPONENT_META[material].name}" iletkenini kullanarak devreyi tamamladın. Metaller elektronların hareketine izin veren harika iletkenlerdir!`;
+                    }
+                } else if (lvl.id === 5) {
+                    // Ammeter: must be connected in series
+                    const hasAm = resistiveComponents.some(c => c.type === 'ammeter' && c.current > 0.1);
+                    if (hasAm && activeBulbCount > 0) {
+                        success = true;
+                        message = "Harika! Ampermetreyi başarıyla seri bağladın ve akımı ölçtün! Akım şiddeti tam olarak görüntülendi.";
+                    }
+                } else if (lvl.id === 6) {
+                    // Voltmeter: must be connected in parallel (voltmeter reading should be around 1.5V)
+                    if (voltmeterReading > 0.1 && activeBulbCount > 0) {
+                        success = true;
+                        message = "Müthiş! Voltmetreyi ampule paralel bağlayarak gerilimi ölçtün. Artık potansiyel fark kavramını tam olarak kavradın!";
+                    }
+                } else if (lvl.id === 7) {
+                    // Short circuit: delete shorting wire, so bulb glows and no short circuit
+                    if (activeBulbCount > 0) {
+                        success = true;
+                        message = "Harika! Kısa devreye sebep olan boş kabloyu keserek devreyi kurtardın ve ampulü yaktın! Müthiş bir mühendislik başarısı.";
+                    }
+                } else if (lvl.id === 8) {
+                    // Resistor in series: bulb glows dim (dim)
+                    const hasRes = resistiveComponents.some(c => c.type === 'resistor' && c.current > 0.1);
+                    if (hasRes && activeBulbCount > 0) {
+                        success = true;
+                        message = "Tebrikler! Devreye sabit direnç yerleştirerek akımı düşürdün ve ampulü korudun! Işığın loş yandığını gördün.";
+                    }
+                } else if (lvl.id === 9) {
+                    // Rheostat in series
+                    const hasRheo = resistiveComponents.some(c => c.type === 'rheostat' && c.current > 0.1);
+                    if (hasRheo && activeBulbCount > 0) {
+                        success = true;
+                        message = "Harika! Reostayı seri bağladın. Sürgüyü oynatarak direnci ve parlaklığı dilediğince kontrol edebilirsin!";
+                    }
+                } else if (lvl.id === 10) {
+                    // Motor or buzzer active
+                    const hasMotor = resistiveComponents.some(c => c.type === 'motor' && c.current > 0.1);
+                    const hasBuzzer = resistiveComponents.some(c => c.type === 'buzzer' && c.current > 0.1);
+                    if (hasMotor || hasBuzzer) {
+                        success = true;
+                        isWorkshopUnlocked = true;
+                        message = `Harika! Elektrik enerjisini başarıyla ${hasMotor ? 'Dönme Hareketine (kinetik)' : 'Ses Enerjisine'} dönüştürerek kasabamızı şenlendirdin! Macerayı başarıyla tamamladın! Artık Serbest Atölye'yi dilediğince kullanabilirsin!`;
+                    }
+                }
+
+                if (success) {
+                    playSuccessSound();
+                    setTimeout(() => {
+                        document.getElementById('success-modal-message').innerText = message;
+                        document.getElementById('success-modal').classList.remove('hidden');
+                    }, 800);
+                }
+            }
+        }
+
+        // Proceed levels
+        function proceedToNextLevel() {
+            document.getElementById('success-modal').classList.add('hidden');
+            if (currentLevelIndex < LEVELS.length - 1) {
+                loadLevel(currentLevelIndex + 1);
+            } else {
+                showNotify('celebrate', '🎉 Tüm Macerayı Tamamladın!', 'Kıvılcım\'ın Devre Macerası\' ndaki tüm seviyeleri başarıyla tamamladın! Bilim Şenliği büyük bir coşkuyla açıldı. Artık Serbest Atölye alanına gidip serbestçe devre tasarlayabilirsin! 🌟🔋💡⚡️', () => loadLevel(10));
+            }
+        }
+
+        function changeLevel(lvlNum) {
+            if (lvlNum <= currentLevelIndex + 1 || (lvlNum === 11 && isWorkshopUnlocked)) {
+                loadLevel(lvlNum - 1);
+            }
+        }
+
+        // Educational Info modal contents database
+        const MODAL_INFO_DATA = {
+            'open-close': `
+                <h2 class="font-display font-extrabold text-2xl text-primary mb-3">AÇIK VE KAPALI DEVRE<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Elektrik enerjisinin pilden başlayarak alıcıya (ampule) ulaşıp tekrar pile geri dönebilmesi için kesintisiz bir yola ihtiyacı vardır. Bu yola <strong>elektrik devresi<\/strong> denir.<\/p>
+                    <div class="bg-blue-50 p-3 rounded-lg border-2 border-black">
+                        <p class="font-bold text-amber-600">🔴 Açık Devre:<\/p>
+                        <p>Kablolarda bir kopukluk olduğunda veya anahtar açık durumdayken elektrik akımı döngüyü tamamlayamaz. Akım geçmediği için alıcı (ampul) <strong>çalışmaz<\/strong>.<\/p>
+                    <\/div>
+                    <div class="bg-amber-50 p-3 rounded-lg border-2 border-black">
+                        <p class="font-bold text-green-600">🟢 Kapalı Devre:<\/p>
+                        <p>Kabloların ve elemanların eksiksiz bir döngü oluşturması durumudur. Elektrik akımı kolayca dolaşır ve ampul <strong>ışık saçar<\/strong>.<\/p>
+                    <\/div>
+                <\/div>
+            `,
+            'switch': `
+                <h2 class="font-display font-extrabold text-2xl text-secondary mb-3">DEVRENİN ŞALTERİ (ANAHTAR)<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Evlerimizdeki lamba düğmeleri veya bilgisayarlarımızın güç tuşları aslında birer <strong>anahtardır<\/strong>. Anahtarın görevi elektrik akımının geçişini kontrol etmektir.<\/p>
+                    <ul class="list-disc pl-4 space-y-2">
+                        <li><strong>Anahtar Açıkken:<\/strong> İletken kol havaya kalkar, bağlantı kopar. Akım geçemez (Açık Devre).<\/li>
+                        <li><strong>Anahtar Kapalıyken:<\/strong> İletken kol temas eder, köprü tamamlanır. Akım geçer ve ampul yanar (Kapalı Devre).<\/li>
+                    <\/ul>
+                    <p class="text-xs text-amber-700 font-bold bg-amber-50 p-2 rounded border border-black">💡 Eğlenceli Bilgi: Elektrik düğmesine bastığında devreyi aslında "kapatarak" ışığın yanmasını sağlarsın!<\/p>
+                <\/div>
+            `,
+            'conductors': `
+                <h2 class="font-display font-extrabold text-2xl text-primary mb-3">İLETKEN VE YALITKAN MADDELER<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Evrendeki tüm maddeler elektriği aynı şekilde iletmezler. Bazıları elektriğin geçmesine bayılırken, bazıları onu tamamen durdurur.<\/p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-green-50 p-3 rounded-lg border-2 border-black">
+                            <p class="font-bold text-green-700">⚡️ İletkenler:<\/p>
+                            <p class="text-xs">Elektrik akımını üzerinden kolayca geçiren maddelerdir. Genellikle metaller iletkendir.<\/p>
+                            <p class="text-[10px] text-green-600 font-semibold mt-1">Örn: Demir, Bakır, Altın, Alüminyum, Tuzlu Su.<\/p>
+                        <\/div>
+                        <div class="bg-red-50 p-3 rounded-lg border-2 border-black">
+                            <p class="font-bold text-red-700">🛡️ Yalıtkanlar:<\/p>
+                            <p class="text-xs">Elektrik akımının geçişine engel olan, iletmeyen maddelerdir.<\/p>
+                            <p class="text-[10px] text-red-600 font-semibold mt-1">Örn: Plastik, Cam, Silgi, Kuru Tahta, Porselen.<\/p>
+                        <\/div>
+                    <\/div>
+                <\/div>
+            `,
+            'series-parallel': `
+                <h2 class="font-display font-extrabold text-2xl text-secondary mb-3">SERİ VE PARALEL BAĞLANTI<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Birden fazla ampülün devredeki dizilim şekilleri parlaklıklarını ve çalışmalarını tamamen değiştirir.<\/p>
+                    <div class="grid grid-cols-2 gap-3">
+
+                        <!-- Series -->
+                        <div class="p-3 bg-orange-50 rounded-xl border-2 border-black flex flex-col gap-2">
+                            <p class="font-bold text-orange-700 text-center">🔗 SERİ BAĞLAMA<\/p>
+                            <svg viewBox="0 0 100 60" class="w-full">
+                                <rect x="2" y="22" width="16" height="16" rx="2" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+                                <text x="10" y="32" fill="#000" font-size="7" font-weight="800" text-anchor="middle">+−<\/text>
+                                <line x1="18" y1="30" x2="30" y2="30" stroke="#b87333" stroke-width="2"/>
+                                <circle cx="37" cy="30" r="7" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+                                <line x1="33" y1="30" x2="41" y2="30" stroke="#f97316" stroke-width="1.5"/>
+                                <text x="37" y="46" fill="#ea580c" font-size="6" font-weight="bold" text-anchor="middle">sönük<\/text>
+                                <line x1="44" y1="30" x2="56" y2="30" stroke="#b87333" stroke-width="2"/>
+                                <circle cx="63" cy="30" r="7" fill="#ffedd5" stroke="#f97316" stroke-width="2"/>
+                                <line x1="59" y1="30" x2="67" y2="30" stroke="#f97316" stroke-width="1.5"/>
+                                <text x="63" y="46" fill="#ea580c" font-size="6" font-weight="bold" text-anchor="middle">sönük<\/text>
+                                <line x1="70" y1="30" x2="80" y2="30" stroke="#b87333" stroke-width="2"/>
+                                <line x1="80" y1="30" x2="80" y2="52" stroke="#b87333" stroke-width="2"/>
+                                <line x1="2" y1="52" x2="80" y2="52" stroke="#b87333" stroke-width="2"/>
+                                <line x1="2" y1="38" x2="2" y2="52" stroke="#b87333" stroke-width="2"/>
+                            <\/svg>
+                            <ul class="text-[10px] space-y-1 text-orange-900">
+                                <li>• Akım <strong>tek hat<\/strong>tan sırayla geçer<\/li>
+                                <li>• Parlaklık <strong>bölünür<\/strong> → sönük yanar<\/li>
+                                <li>• Biri söner → <strong>hepsi söner<\/strong><\/li>
+                            <\/ul>
+                        <\/div>
+                        <!-- Parallel -->
+                        <div class="p-3 bg-yellow-50 rounded-xl border-2 border-black flex flex-col gap-2">
+                            <p class="font-bold text-amber-700 text-center">🔱 PARALEL BAĞLAMA<\/p>
+                            <svg viewBox="0 0 100 70" class="w-full">
+                                <rect x="2" y="27" width="16" height="16" rx="2" fill="#fbbf24" stroke="#000" stroke-width="1.5"/>
+                                <text x="10" y="37" fill="#000" font-size="7" font-weight="800" text-anchor="middle">+−<\/text>
+                                <line x1="18" y1="35" x2="30" y2="35" stroke="#b87333" stroke-width="2"/>
+                                <line x1="30" y1="15" x2="30" y2="55" stroke="#b87333" stroke-width="2"/>
+                                <line x1="30" y1="15" x2="44" y2="15" stroke="#b87333" stroke-width="2"/>
+                                <circle cx="52" cy="15" r="7" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+                                <line x1="47" y1="15" x2="57" y2="15" stroke="#eab308" stroke-width="1.5"/>
+                                <text x="52" y="8" fill="#854d0e" font-size="6" font-weight="bold" text-anchor="middle">parlak!<\/text>
+                                <line x1="59" y1="15" x2="73" y2="15" stroke="#b87333" stroke-width="2"/>
+                                <line x1="30" y1="55" x2="44" y2="55" stroke="#b87333" stroke-width="2"/>
+                                <circle cx="52" cy="55" r="7" fill="#fef9c3" stroke="#eab308" stroke-width="2"/>
+                                <line x1="47" y1="55" x2="57" y2="55" stroke="#eab308" stroke-width="1.5"/>
+                                <text x="52" y="68" fill="#854d0e" font-size="6" font-weight="bold" text-anchor="middle">parlak!<\/text>
+                                <line x1="59" y1="55" x2="73" y2="55" stroke="#b87333" stroke-width="2"/>
+                                <line x1="73" y1="15" x2="73" y2="55" stroke="#b87333" stroke-width="2"/>
+                                <line x1="2" y1="43" x2="2" y2="62" stroke="#b87333" stroke-width="2"/>
+                                <line x1="2" y1="62" x2="73" y2="62" stroke="#b87333" stroke-width="2"/>
+                                <line x1="73" y1="62" x2="73" y2="55" stroke="#b87333" stroke-width="2"/>
+                            <\/svg>
+                            <ul class="text-[10px] space-y-1 text-amber-900">
+                                <li>• Her ampül pile <strong>ayrı hat<\/strong>la bağlı<\/li>
+                                <li>• Her biri <strong>tam güç<\/strong> alır → parlak<\/li>
+                                <li>• Biri söner → <strong>diğerleri yanar<\/strong><\/li>
+                            <\/ul>
+                        <\/div>
+                    <\/div>
+                    <div class="bg-blue-50 border-2 border-black rounded-lg p-2 text-[11px] text-blue-900 font-medium">
+                        💡 <strong>Gerçek hayat:<\/strong> Evlerdeki lambalar <em>paralel<\/em> bağlıdır. Bu yüzden bir lamba patladığında diğerleri sönmez!
+                    <\/div>
+                <\/div>
+            `,
+            // ─── Yeni Modalİçerikleri ─────────────────────────────────────
+            'ammeter': `
+                <h2 class="font-display font-extrabold text-2xl text-blue-600 mb-3">AMPERMETR E — 🔬 AkımÖlçer<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Ampermetre, bir elektrik devresindeki <strong>akım şiddetini<\/strong> (amper, A) ölçen cihaztır. İbresi akımla orantılı olarak sapar.<\/p>
+                    <div class="bg-blue-50 border-2 border-black rounded-xl p-3">
+                        <p class="font-bold text-blue-800 mb-2">⚡ Nasıl bağlanır?<\/p>
+                        <ul class="text-xs space-y-1 text-blue-900">
+                            <li>• Devreye <strong>SERİ<\/strong> bağlanır (tek hat üzerinde, akımın geçtiği noktaya).<\/li>
+                            <li>• Paralel bağlanırsa kısa devre yapar!<\/li>
+                            <li>• İç direnç çok düşük olmalıdır (devreyi bozmaz).<\/li>
+                        <\/ul>
+                    <\/div>
+                    <div class="bg-amber-50 border-2 border-black rounded-xl p-3 text-xs">
+                        💡 <strong>Birim:<\/strong> Amper (A). Devre içindeki <em>elektron akışının hızını<\/em> ölçer. Pil kapasitesi arttıkça ibre sağa kayar.
+                    <\/div>
+                <\/div>
+            `,
+            'voltmeter': `
+                <h2 class="font-display font-extrabold text-2xl text-yellow-700 mb-3">VOLTMETRE — ⚡ GerilimÖlçer<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Voltmetre, iki nokta arasındaki <strong>potansiyel farkı<\/strong> (gerilim, volt, V) ölçer. Devreye paralel bağlanır.<\/p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="bg-green-50 p-3 rounded-xl border-2 border-black">
+                            <p class="font-bold text-green-700 text-xs">✅ Doğru bağlantı:<\/p>
+                            <p class="text-xs mt-1">Ampülün iki ucuna <strong>PARALEL<\/strong> çekilen kablolarla bağlanır.<\/p>
+                        <\/div>
+                        <div class="bg-red-50 p-3 rounded-xl border-2 border-black">
+                            <p class="font-bold text-red-700 text-xs">❌ Yanlış bağlantı:<\/p>
+                            <p class="text-xs mt-1">Seri bağlarsan çok düşük gerilim okur; devre bozulur.<\/p>
+                        <\/div>
+                    <\/div>
+                    <div class="bg-yellow-50 border-2 border-black rounded-xl p-2 text-xs">
+                        💡 <strong>Birim:<\/strong> Volt (V). 1 pil ≈ 1.5 V. Ev elektriği 220 V!
+                    <\/div>
+                <\/div>
+            `,
+            'ammeter-voltmeter': `
+                <h2 class="font-display font-extrabold text-2xl text-primary mb-3">AMPERMETR E vs. VOLTMETRE<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Her iki cihaz da elektrik ölçümü yapar ama <strong>farklı şeyleri<\/strong> ölçerler ve <strong>farklı bağlanırlar<\/strong>!<\/p>
+                    <div class="grid grid-cols-2 gap-3">
+                        <div class="p-3 bg-blue-50 rounded-xl border-2 border-black">
+                            <p class="font-bold text-blue-700 text-center mb-2">🔬 Ampermetre<\/p>
+                            <ul class="text-[11px] space-y-1 text-blue-900">
+                                <li>• Ölçülen: <strong>Akım (A)<\/strong><\/li>
+                                <li>• Bağlantı: <strong>Seri<\/strong><\/li>
+                                <li>• İç direnç: Çok düşük<\/li>
+                                <li>• Sembol: Daire içinde <strong>A<\/strong><\/li>
+                            <\/ul>
+                        <\/div>
+                        <div class="p-3 bg-yellow-50 rounded-xl border-2 border-black">
+                            <p class="font-bold text-yellow-700 text-center mb-2">⚡ Voltmetre<\/p>
+                            <ul class="text-[11px] space-y-1 text-yellow-900">
+                                <li>• Ölçülen: <strong>Gerilim (V)<\/strong><\/li>
+                                <li>• Bağlantı: <strong>Paralel<\/strong><\/li>
+                                <li>• İç direnç: Çok yüksek<\/li>
+                                <li>• Sembol: Daire içinde <strong>V<\/strong><\/li>
+                            <\/ul>
+                        <\/div>
+                    <\/div>
+                    <div class="bg-purple-50 border-2 border-black rounded-xl p-2 text-[11px] text-purple-900">
+                        🎧 <strong>Ezber formulü:<\/strong> "<em>Amper Seri, Volt Paralel<\/em>" — bunu unutma!
+                    <\/div>
+                <\/div>
+            `,
+            'short-circuit': `
+                <h2 class="font-display font-extrabold text-2xl text-red-600 mb-3">⚡ GİZLİ TEHLİKE: KISA DEVRE<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Kısa devre, akımın dirençli bir elemandan (ampül, motor vb.) geçmeden <strong>doğrudan pil kutuplarını birleştirmesidir<\/strong>.<\/p>
+                    <div class="bg-red-50 p-3 rounded-xl border-2 border-black">
+                        <p class="font-bold text-red-700 mb-1">🔴 Ne olur?<\/p>
+                        <ul class="text-xs space-y-1 text-red-900">
+                            <li>• Akım çok büyük değerlere ulaşır<\/li>
+                            <li>• Pil ve kablolar aşırı ısınır<\/li>
+                            <li>• Ampül söner (akım ona gitmiyor)<\/li>
+                            <li>• Sigorta varsa sigorta atar, kablo yoksa kablo yanar!<\/li>
+                        <\/ul>
+                    <\/div>
+                    <div class="bg-orange-50 p-3 rounded-xl border-2 border-black">
+                        <p class="font-bold text-orange-700 mb-1">🛡️ Nasıl önlenir?<\/p>
+                        <p class="text-xs">⋆ Devreye <strong>sigorta<\/strong> konulur. Aşırı akım geçtiğinde sigortanın içindeki ince tel erir ve devreyi keser.<\/p>
+                    <\/div>
+                    <div class="bg-yellow-50 border-2 border-black rounded-xl p-2 text-[11px] text-yellow-900">
+                        🏠 Evlerdeki sigorta kutuları tam da bu yüzden var!
+                    <\/div>
+                <\/div>
+            `,
+            'resistor': `
+                <h2 class="font-display font-extrabold text-2xl text-orange-700 mb-3">🟧 DİRENCİN GÜCÜ — Ohm Kanunu<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Direnç (R), akımın geçişini zorlaştıran elemandır. Birimi <strong>Ohm (Ω)<\/strong>'dur.<\/p>
+                    <div class="bg-orange-50 p-3 rounded-xl border-2 border-black text-center">
+                        <p class="font-display font-extrabold text-2xl text-orange-800 mb-1">V = I &times; R<\/p>
+                        <p class="text-xs text-orange-900">Gerilim = Akım × Direnç<\/p>
+                        <div class="grid grid-cols-3 gap-1 mt-2 text-[10px]">
+                            <div class="bg-white rounded border border-orange-300 p-1">
+                                <strong class="text-orange-700">V<\/strong><br>Volt
+                            <\/div>
+                            <div class="bg-white rounded border border-orange-300 p-1">
+                                <strong class="text-orange-700">I<\/strong><br>Amper
+                            <\/div>
+                            <div class="bg-white rounded border border-orange-300 p-1">
+                                <strong class="text-orange-700">R<\/strong><br>Ohm
+                            <\/div>
+                        <\/div>
+                    <\/div>
+                    <div class="bg-amber-50 border-2 border-black rounded-xl p-2 text-xs">
+                        💡 <strong>Sabit direnç<\/strong> devreye seri eklenir. Direnç arttıkça akım azalır, ampül sönük yanar.
+                    <\/div>
+                <\/div>
+            `,
+            'rheostat': `
+                <h2 class="font-display font-extrabold text-2xl text-green-700 mb-3">🎚️ REOSTA — Ayarlanabilir Direnç<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Reosta, üzerindeki sürüyle <strong>direnç değerini değiştiren<\/strong> eleman. Akımı ve ampül parlaklığını canlı olarak kontrol eder.<\/p>
+                    <div class="bg-green-50 p-3 rounded-xl border-2 border-black">
+                        <p class="font-bold text-green-800 mb-2">⌨️ Etkileşim:<\/p>
+                        <div class="space-y-2 text-xs">
+                            <div class="flex items-center gap-2">
+                                <span class="text-green-600 font-bold">← Sürü Sol:<\/span>
+                                <span>Direnç ↑ → Akım ↓ → Ampül sönük<\/span>
+                            <\/div>
+                            <div class="flex items-center gap-2">
+                                <span class="text-green-600 font-bold">Sürü Sağ →:<\/span>
+                                <span>Direnç ↓ → Akım ↑ → Ampül parlak<\/span>
+                            <\/div>
+                        <\/div>
+                    <\/div>
+                    <div class="bg-blue-50 border-2 border-black rounded-xl p-2 text-xs">
+                        💡 Evlerdeki <strong>dimmer (söndirici) düğmeleri<\/strong> aslında birer reostadır!
+                    <\/div>
+                <\/div>
+            `,
+            'energy-conversion': `
+                <h2 class="font-display font-extrabold text-2xl text-purple-700 mb-3">⚡️ ENERJINİN DÖNÜŞÜMÜ<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <p>Elektrik enerjisi baskın bir enerji türüdür. Başka enerji türlerine kolayca dönüşebilir.<\/p>
+                    <div class="grid grid-cols-2 gap-2">
+                        <div class="p-2 bg-yellow-50 rounded-xl border-2 border-black text-center">
+                            <div class="text-3xl">💡<\/div>
+                            <p class="text-xs font-bold mt-1">Elektrik → Işık<\/p>
+                            <p class="text-[10px] text-slate-600">Ampül, LED<\/p>
+                        <\/div>
+                        <div class="p-2 bg-blue-50 rounded-xl border-2 border-black text-center">
+                            <div class="text-3xl">⚙️<\/div>
+                            <p class="text-xs font-bold mt-1">Elektrik → Hareket<\/p>
+                            <p class="text-[10px] text-slate-600">Motor, Fan<\/p>
+                        <\/div>
+                        <div class="p-2 bg-orange-50 rounded-xl border-2 border-black text-center">
+                            <div class="text-3xl">🔔<\/div>
+                            <p class="text-xs font-bold mt-1">Elektrik → Ses<\/p>
+                            <p class="text-[10px] text-slate-600">Zil, Hoparlör<\/p>
+                        <\/div>
+                        <div class="p-2 bg-red-50 rounded-xl border-2 border-black text-center">
+                            <div class="text-3xl">🔥<\/div>
+                            <p class="text-xs font-bold mt-1">Elektrik → Isı<\/p>
+                            <p class="text-[10px] text-slate-600">Fırın, Trafo<\/p>
+                        <\/div>
+                    <\/div>
+                    <div class="bg-purple-50 border-2 border-black rounded-xl p-2 text-[11px] text-purple-900">
+                        🌎 Enerji dönüşümünde enerji <strong>yoktan var olmaz, var olan yok olmaz<\/strong> — sadece şekil değiştirir!
+                    <\/div>
+                <\/div>
+            `,
+            'ohm-law': `
+                <h2 class="font-display font-extrabold text-2xl text-secondary mb-3">📊 OHM KANUNU<\/h2>
+                <div class="space-y-3 text-sm text-blueprint/90">
+                    <div class="bg-surface-container rounded-xl border-2 border-black p-4 text-center">
+                        <p class="font-display font-extrabold text-4xl text-primary">V = I &times; R<\/p>
+                        <div class="grid grid-cols-3 gap-2 mt-3 text-xs">
+                            <div class="bg-surface rounded-lg border border-black p-2">
+                                <p class="font-bold text-primary text-lg">V<\/p>
+                                <p class="text-on-surface-variant">Gerilim<\/p>
+                                <p class="text-[10px] font-semibold">Volt (V)<\/p>
+                            <\/div>
+                            <div class="bg-surface rounded-lg border border-black p-2">
+                                <p class="font-bold text-secondary text-lg">I<\/p>
+                                <p class="text-on-surface-variant">Akım<\/p>
+                                <p class="text-[10px] font-semibold">Amper (A)<\/p>
+                            <\/div>
+                            <div class="bg-surface rounded-lg border border-black p-2">
+                                <p class="font-bold text-orange-400 text-lg">R<\/p>
+                                <p class="text-on-surface-variant">Direnç<\/p>
+                                <p class="text-[10px] font-semibold">Ohm (Ω)<\/p>
+                            <\/div>
+                        <\/div>
+                    <\/div>
+                    <div class="space-y-2">
+                        <div class="bg-blue-50 p-2 rounded-lg border border-black text-xs">
+                            • Gerilim sabit, direnç artarsa → <strong>akım azalır<\/strong> (ampül sönük)
+                        <\/div>
+                        <div class="bg-green-50 p-2 rounded-lg border border-black text-xs">
+                            • Gerilim sabit, direnç azalırsa → <strong>akım artar<\/strong> (ampül parlak)
+                        <\/div>
+                    <\/div>
+                    <div class="bg-amber-50 border-2 border-black rounded-xl p-2 text-[11px]">
+                        🧙 Georg Simon Ohm bu kanunu 1827'de keşfetti. Elektriğin temel yasasıdır!
+                    <\/div>
+                <\/div>
+            `
+        };
+
+
+        // ─── Universal Notify Modal ───────────────────────────────
+        let _notifyCallback = null;
+
+        function showNotify(type, title, message, onConfirm = null) {
+            _notifyCallback = onConfirm;
+            const modal = document.getElementById('notify-modal');
+            const box   = document.getElementById('notify-box');
+            const icon  = document.getElementById('notify-icon');
+            const ttl   = document.getElementById('notify-title');
+            const msg   = document.getElementById('notify-message');
+            const btn   = document.getElementById('notify-btn');
+
+            // Reset classes
+            box.className = box.className.replace(/border-\S+/g, '').replace(/bg-\S+(?=\s)/g, '').trim();
+
+            const themes = {
+                info:      { icon: '💡', titleColor: 'text-blue-400',   btnBg: 'bg-blue-500 text-white',       border: 'border-blue-400',   boxBg: 'bg-[#1a2a3a]' },
+                warning:   { icon: '⚠️', titleColor: 'text-orange-400', btnBg: 'bg-orange-500 text-white',     border: 'border-orange-400', boxBg: 'bg-[#2a1a0a]' },
+                celebrate: { icon: '🎊', titleColor: 'text-yellow-300', btnBg: 'bg-primary text-black',        border: 'border-yellow-400', boxBg: 'bg-surface'   },
+            };
+            const t = themes[type] || themes.info;
+
+            icon.textContent = t.icon;
+            ttl.textContent  = title;
+            ttl.className    = `font-display font-extrabold text-xl mb-2 uppercase ${t.titleColor}`;
+            msg.innerHTML    = message;
+            btn.className    = `w-full font-display font-extrabold py-3 rounded-xl border-3 border-black text-base hard-offset-shadow hover:translate-y-[2px] active:translate-y-[4px] transition-all ${t.btnBg}`;
+            box.style.borderColor = '';
+            box.classList.add(t.boxBg);
+
+            modal.classList.remove('hidden');
+            // Animate in
+            requestAnimationFrame(() => {
+                requestAnimationFrame(() => {
+                    box.style.transform = 'scale(1)';
+                    box.style.opacity   = '1';
+                });
+            });
+        }
+
+        function closeNotify() {
+            const modal = document.getElementById('notify-modal');
+            const box   = document.getElementById('notify-box');
+            box.style.transform = 'scale(0.95)';
+            box.style.opacity   = '0';
+            setTimeout(() => {
+                modal.classList.add('hidden');
+                box.style.transform = '';
+                box.style.opacity   = '';
+                if (_notifyCallback) { _notifyCallback(); _notifyCallback = null; }
+            }, 200);
+        }
+        // ─────────────────────────────────────────────────────────────
+
+        function showInfoModal(topicKey) {
+            playClickSound();
+            const content = MODAL_INFO_DATA[topicKey];
+            if (content) {
+                document.getElementById('info-modal-content').innerHTML = content;
+                document.getElementById('info-modal').classList.remove('hidden');
+            }
+        }
+
+        // ──────────────────────────────────────────────────────────
+        // DEVRE ANALİZ PANELİ  –  Live circuit readout panel
+        // ──────────────────────────────────────────────────────────
+        let analysisPanelCollapsed = false;
+
+        function toggleAnalysisPanel() {
+            const content = document.getElementById('analysis-panel-content');
+            const icon   = document.getElementById('analysis-panel-toggle-icon');
+            analysisPanelCollapsed = !analysisPanelCollapsed;
+            content.style.display = analysisPanelCollapsed ? 'none' : '';
+            icon.textContent = analysisPanelCollapsed ? 'keyboard_arrow_down' : 'keyboard_arrow_up';
+        }
+
+        /**
+         * updateAnalysisPanel(mode, data)
+         *  mode: 'idle' | 'open' | 'short' | 'series' | 'parallel'
+         *  data: { bulbs, wires, lvlId }
+         */
+        function updateAnalysisPanel(mode, data = {}) {
+            const panel = document.getElementById('analysis-panel-content');
+            if (!panel) return;
+
+            const lvl = LEVELS[currentLevelIndex];
+            const badge = (text, bg, text_col = 'text-white') =>
+                `<span class="inline-flex items-center gap-0.5 px-1.5 py-0.5 rounded font-bold text-[10px] ${bg} ${text_col} border border-black">${text}<\/span>`;
+
+            let html = '';
+
+            if (mode === 'idle') {
+                html = `
+                    <div class="text-center py-2 text-on-surface-variant/60">
+                        <span class="material-symbols-outlined text-2xl block mb-1" style="color:#fbbf24">power_off<\/span>
+                        <p class="font-semibold">Devre bağlantısı yok<\/p>
+                        <p class="text-[10px] mt-0.5">"DEVREYİ BAĞLA!" butonuna bas<\/p>
+                    <\/div>`;
+
+            } else if (mode === 'open') {
+                html = `
+                    <div class="bg-red-900/30 border border-red-500 rounded-lg p-2 flex gap-2 items-start">
+                        <span class="material-symbols-outlined text-red-400 text-base mt-0.5">link_off<\/span>
+                        <div>
+                            <p class="font-bold text-red-300 text-[11px]">AÇIK DEVRE 🔴<\/p>
+                            <p class="text-[10px] text-on-surface-variant mt-0.5">Akım döngüsü tamamlanmadı. Tüm terminal noktalarını kablo ile bağla.<\/p>
+                        <\/div>
+                    <\/div>`;
+
+            } else if (mode === 'short') {
+                html = `
+                    <div class="bg-orange-900/30 border border-orange-500 rounded-lg p-2 flex gap-2 items-start">
+                        <span class="material-symbols-outlined text-orange-400 text-base mt-0.5">warning<\/span>
+                        <div>
+                            <p class="font-bold text-orange-300 text-[11px]">KISA DEVRE ⚡<\/p>
+                            <p class="text-[10px] text-on-surface-variant mt-0.5">Akım ampulü atladı! Kablo doğrudan (+) → (−) kutbuna gidiyor.<\/p>
+                        <\/div>
+                    <\/div>`;
+
+            } else {
+                // Active circuit mode: 'series' or 'parallel'
+                const isSeries = data.connectionType === 'series';
+                const isParallel = data.connectionType === 'parallel';
+                
+                const current = data.current || 0;
+                const voltage = data.voltage || 0;
+                const resistance = data.resistance || 0;
+                const voltmeterReading = data.voltmeterReading || 0;
+                
+                let connBadge = badge('⚡ NORM', 'bg-blue-600');
+                if (isSeries) {
+                    connBadge = badge('🔗 SERİ', 'bg-orange-700');
+                } else if (isParallel) {
+                    connBadge = badge('🔱 PARALEL', 'bg-green-700');
+                }
+
+                // Components rendering list
+                let compsHtml = '';
+                if (data.components && data.components.length > 0) {
+                    data.components.forEach(c => {
+                        if (c.current <= 0.001) return; // Only show active components
+                        
+                        let name = COMPONENT_META[c.type]?.name || c.type;
+                        let icon = COMPONENT_META[c.type]?.icon || '📦';
+                        let compVoltage = (c.current * c.resistance).toFixed(2);
+                        
+                        let detailStr = '';
+                        if (c.type === 'bulb') {
+                            const brightness = c.current > 0.6 ? 100 : (c.current > 0.05 ? 50 : 0);
+                            detailStr = `
+                                <div class="mt-1">
+                                    <div class="w-full bg-surface-container-highest rounded-full h-1.5 border border-black overflow-hidden mt-0.5">
+                                        <div class="h-full rounded-full transition-all duration-500" style="width:${brightness}%; background: linear-gradient(90deg, #f97316, #fbbf24);"><\/div>
+                                    <\/div>
+                                    <span class="text-[9px] text-on-surface-variant">Parlaklık: %${brightness} | Gerilim: ${compVoltage} V<\/span>
+                                <\/div>`;
+                        } else if (c.type === 'rheostat') {
+                            detailStr = `<span class="text-[9px] text-on-surface-variant block">Ayar: ${c.resistance.toFixed(1)} Ω | Gerilim: ${compVoltage} V<\/span>`;
+                        } else if (c.type === 'resistor') {
+                            detailStr = `<span class="text-[9px] text-on-surface-variant block">Direnç: ${c.resistance.toFixed(1)} Ω | Gerilim: ${compVoltage} V<\/span>`;
+                        } else if (c.type === 'ammeter') {
+                            detailStr = `<span class="text-[9px] text-cyan-400 font-semibold block">Ölçüm: ${c.current.toFixed(2)} A<\/span>`;
+                        } else if (c.type === 'voltmeter') {
+                            detailStr = `<span class="text-[9px] text-yellow-400 font-semibold block">Ölçüm: ${voltmeterReading.toFixed(2)} V<\/span>`;
+                        } else if (c.type === 'motor') {
+                            detailStr = `<span class="text-[9px] text-green-400 font-bold block">Durum: Dönüyor ⚙️ (Kinetik)<\/span>`;
+                        } else if (c.type === 'buzzer') {
+                            detailStr = `<span class="text-[9px] text-purple-400 font-bold block">Durum: Çalıyor 🔔 (Ses)<\/span>`;
+                        }
+
+                        compsHtml += `
+                            <div class="bg-surface/60 border border-black p-1.5 rounded flex flex-col justify-between">
+                                <div class="flex items-center justify-between">
+                                    <span class="font-semibold text-[10px] text-white flex items-center gap-1">
+                                        <span>${icon}<\/span>
+                                        <span>${name}<\/span>
+                                    <\/span>
+                                    <span class="text-[9px] text-primary/80 font-bold font-mono">${c.current.toFixed(2)} A<\/span>
+                                <\/div>
+                                ${detailStr}
+                            <\/div>
+                        `;
+                    });
+                }
+
+                html = `
+                    <div class="space-y-2">
+                        <!-- Summary values -->
+                        <div class="grid grid-cols-2 gap-1.5">
+                            <div class="bg-surface border border-black p-1 rounded text-center">
+                                <p class="text-[8px] text-on-surface-variant/70 uppercase font-bold">Toplam Akım<\/p>
+                                <p class="text-xs font-bold text-primary font-mono">${current.toFixed(2)} A<\/p>
+                            <\/div>
+                            <div class="bg-surface border border-black p-1 rounded text-center">
+                                <p class="text-[8px] text-on-surface-variant/70 uppercase font-bold">Eşdeğer Direnç<\/p>
+                                <p class="text-xs font-bold text-secondary font-mono">${resistance.toFixed(2)} Ω<\/p>
+                            <\/div>
+                        <\/div>
+
+                        <!-- Connection & Speed -->
+                        <div class="flex justify-between items-center text-[10px] py-0.5 border-b border-black/30">
+                            <span class="text-on-surface-variant font-semibold">Bağlantı Türü:<\/span>
+                            ${connBadge}
+                        <\/div>
+                        <div class="flex justify-between items-center text-[10px] py-0.5 border-b border-black/30">
+                            <span class="text-on-surface-variant font-semibold">Elektron Hızı:<\/span>
+                            ${badge(isSeries ? 'YAVAŞ' : (isParallel ? 'HIZLI' : 'NORMAL'), isSeries ? 'bg-orange-700' : (isParallel ? 'bg-yellow-600 text-black' : 'bg-blue-600'))}
+                        <\/div>
+
+                        <!-- Ohm's Law Calculator Visual -->
+                        <div class="bg-slate-900 border border-black p-1.5 rounded text-center my-1">
+                            <p class="text-[8px] text-secondary font-bold uppercase tracking-wider">OHM KANUNU (V = I × R)<\/p>
+                            <p class="text-[11px] font-bold font-mono text-white mt-0.5">
+                                1.50V = <span class="text-primary">${current.toFixed(2)}A<\/span> × <span class="text-secondary">${resistance.toFixed(2)}Ω<\/span>
+                            <\/p>
+                        <\/div>
+
+                        <!-- Active Components Section -->
+                        <div class="space-y-1.5 mt-2">
+                            <p class="text-[8px] text-on-surface-variant font-bold uppercase tracking-wider border-b border-black/30 pb-0.5">Aktif Alıcılar<\/p>
+                            ${compsHtml || '<div class="text-[9px] text-center text-on-surface-variant/50 py-1">Aktif alıcı bulunamadı<\/div>'}
+                        <\/div>
+
+                        <!-- Helpful curricular tips based on levels -->
+                        ${lvl.id === 3 ? `
+                        <div class="bg-blue-950/60 border border-blue-700/50 rounded p-1.5 text-[9px] text-blue-200 leading-normal">
+                            <strong>Bilgi:<\/strong> Paralel bağlı ampuller pilden tam gerilim alır ve en parlak şekilde yanarlar. Seri bağlıyken ise parlaklık paylaşılır.
+                        <\/div>` : ''}
+                        ${lvl.id === 5 ? `
+                        <div class="bg-blue-950/60 border border-blue-700/50 rounded p-1.5 text-[9px] text-blue-200 leading-normal">
+                            <strong>Bilgi:<\/strong> Ampermetre, koldan geçen akımı ölçmek için <strong>seri<\/strong> bağlanır.
+                        <\/div>` : ''}
+                        ${lvl.id === 6 ? `
+                        <div class="bg-yellow-950/60 border border-yellow-700/50 rounded p-1.5 text-[9px] text-yellow-200 leading-normal">
+                            <strong>Bilgi:<\/strong> Voltmetre, iki nokta arasındaki potansiyel farkı ölçmek için <strong>paralel<\/strong> bağlanır.
+                        <\/div>` : ''}
+                    <\/div>
+                `;
+            }
+
+            panel.innerHTML = html;
+        }
+
+        // Window load event
+        window.onload = () => {
+            loadLevel(0);
+            
+            // Cancel selected wiring node when clicking elsewhere on the canvas
+            document.getElementById('canvas-area').addEventListener('click', (e) => {
+                if (selectedNodeForWiring && !e.target.classList.contains('terminal-node') && !e.target.closest('.terminal-node')) {
+                    cancelWiringSelection();
+                }
+            });
+
+            // Key listener to cancel selection on Escape key press
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'Escape') {
+                    if (selectedNodeForWiring) {
+                        playClickSound();
+                        cancelWiringSelection();
+                    }
+                }
+            });
+        };
+    </script>
+
