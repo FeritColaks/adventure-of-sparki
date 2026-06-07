@@ -57,82 +57,105 @@
                 linear-gradient(to bottom, rgba(255, 255, 255, 0.08) 1px, transparent 1px);
             background-size: 24px 24px;
         }
-        .hard-offset-shadow {
-            box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1);
-        }
-        .hard-offset-shadow-primary {
-            box-shadow: 4px 4px 0px 0px #3a3000;
-        }
-        .comic-border {
-            border: 3px solid #000;
-        }
-        .circuit-node-pulse {
-            animation: pulse-glow 1.5s infinite alternate;
-        }
+        .hard-offset-shadow { box-shadow: 4px 4px 0px 0px rgba(0, 0, 0, 1); }
+        .hard-offset-shadow-primary { box-shadow: 4px 4px 0px 0px #3a3000; }
+        .comic-border { border: 3px solid #000; }
+        .circuit-node-pulse { animation: pulse-glow 1.5s infinite alternate; }
         @keyframes pulse-glow {
             0% { box-shadow: 0 0 4px #ffd700, 0 0 8px #ffd700; }
             100% { box-shadow: 0 0 12px #ffd700, 0 0 20px #ffd700; }
         }
-        /* Electron current flow animation along wires */
-        @keyframes electron-flow {
-            to {
-                stroke-dashoffset: -40;
-            }
-        }
-        .electron-wire {
-            stroke-dasharray: 8, 12;
-            animation: electron-flow 1.5s linear infinite;
-        }
-        .electron-wire-fast {
-            stroke-dasharray: 8, 12;
-            animation: electron-flow 0.7s linear infinite;
-        }
-        /* Flicker animation for glowing bulb */
+        @keyframes electron-flow { to { stroke-dashoffset: -40; } }
+        .electron-wire { stroke-dasharray: 8, 12; animation: electron-flow 1.5s linear infinite; }
+        .electron-wire-fast { stroke-dasharray: 8, 12; animation: electron-flow 0.7s linear infinite; }
         @keyframes flicker {
             0%, 100% { opacity: 1; filter: drop-shadow(0 0 10px rgba(255,215,0,0.6)); }
             50% { opacity: 0.9; filter: drop-shadow(0 0 15px rgba(255,215,0,0.8)); }
         }
-        .bulb-glowing {
-            animation: flicker 1s infinite alternate;
+        .bulb-glowing { animation: flicker 1s infinite alternate; }
+        .no-scrollbar::-webkit-scrollbar { display: none; }
+        .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+        /* ── MOBILE RESPONSIVE ───────────────────────────────── */
+        #mobile-drawer {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            z-index: 200; max-height: 70vh; overflow-y: auto;
+            background: #1e2020; border-top: 4px solid #000;
+            box-shadow: 0 -6px 30px rgba(0,0,0,0.7);
+            border-radius: 1.25rem 1.25rem 0 0;
+            transform: translateY(100%);
+            transition: transform 0.35s cubic-bezier(0.4,0,0.2,1);
+            padding: 1rem; display: flex; flex-direction: column; gap: 0.75rem;
         }
-        /* Custom scrollbar */
-        .no-scrollbar::-webkit-scrollbar {
-            display: none;
+        #mobile-drawer.open { transform: translateY(0); }
+        #mobile-drawer::before {
+            content: ''; display: block; width: 40px; height: 5px;
+            background: #555; border-radius: 99px; margin: 0 auto -0.25rem;
         }
-        .no-scrollbar {
-            -ms-overflow-style: none;
-            scrollbar-width: none;
+        #mobile-backdrop {
+            display: none; position: fixed; inset: 0;
+            background: rgba(0,0,0,0.5); z-index: 199; backdrop-filter: blur(2px);
+        }
+        #mobile-backdrop.open { display: block; }
+        #mobile-fab {
+            display: none; position: fixed; bottom: 1.25rem; right: 1.25rem;
+            z-index: 300; width: 56px; height: 56px;
+            background: #ffd700; border: 3px solid #000; border-radius: 50%;
+            box-shadow: 4px 4px 0 #000; cursor: pointer;
+            align-items: center; justify-content: center;
+            font-size: 1.5rem; transition: transform 0.15s;
+        }
+        #mobile-fab:active { transform: translate(2px,2px); box-shadow: 2px 2px 0 #000; }
+        @media (max-width: 767px) {
+            #desktop-panel { display: none !important; }
+            #mobile-fab { display: flex; }
+            header .mascot-title { display: none; }
+            header h1 { font-size: 0.75rem !important; }
+            header p.subtitle { display: none; }
+            #circuit-analysis-panel { display: none !important; }
+            #sparky-area .mascot-img { width: 2.5rem !important; height: 2.5rem !important; }
+            #sparky-area .bubble-box { max-height: 3.5rem; font-size: 0.65rem; }
+            footer .footer-label { display: none; }
+            #canvas-area { padding-bottom: 4.5rem; }
+            .slot-el { transform: scale(0.82); transform-origin: center center; }
+            #mission-card { padding: 0.5rem !important; }
+            #mission-card h2 { font-size: 0.75rem !important; }
+            #mission-card p { font-size: 0.65rem !important; }
+        }
+        @media (min-width: 768px) {
+            #mobile-drawer, #mobile-backdrop { display: none !important; }
+            #desktop-panel { display: flex !important; }
+        }
+        @media (hover: none) and (pointer: coarse) {
+            .terminal-node { width: 1.75rem !important; height: 1.75rem !important; }
         }
     </style>
 </head>
 <body class="bg-blueprint text-on-surface font-sans h-screen overflow-hidden flex flex-col select-none">
 
     <!-- Header Bar -->
-    <header class="bg-surface flex justify-between items-center px-4 py-2 border-b-4 border-black hard-offset-shadow z-50">
-        <div class="flex items-center gap-3">
-            <div class="w-12 h-12 bg-primary-container rounded-full border-3 border-black overflow-hidden flex items-center justify-center">
-                <!-- Using the local mascot screen.png -->
+    <header class="bg-surface flex justify-between items-center px-3 md:px-4 py-2 border-b-4 border-black hard-offset-shadow z-50">
+        <div class="flex items-center gap-2 md:gap-3">
+            <div class="w-8 h-8 md:w-12 md:h-12 bg-primary-container rounded-full border-3 border-black overflow-hidden flex items-center justify-center flex-shrink-0 mascot-title">
                 <img alt="Kıvılcım Avatar" class="w-full h-full object-cover" 
                      src="../k_v_lc_m_character_mascot/screen.png"
                      onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=150&q=80'"/>
             </div>
             <div>
-                <h1 class="font-display font-extrabold text-lg md:text-2xl text-primary uppercase tracking-tight leading-none">
+                <h1 class="font-display font-extrabold text-sm md:text-2xl text-primary uppercase tracking-tight leading-none">
                     KIVILCIM'IN DEVRE MACERASI
                 </h1>
-                <p class="text-xs text-on-surface-variant leading-none mt-1 font-semibold">Buluşlar Kasabası Bilim Şenliği</p>
+                <p class="subtitle text-[10px] md:text-xs text-on-surface-variant leading-none mt-0.5 font-semibold hidden md:block">Buluşlar Kasabası Bilim Şenliği</p>
             </div>
         </div>
-        <div class="flex items-center gap-4">
-            <!-- Level Display -->
-            <div class="bg-surface-container border-2 border-black rounded-lg px-3 py-1 text-sm font-bold flex items-center gap-1">
-                <span class="material-symbols-outlined text-sm text-secondary">emoji_events</span>
+        <div class="flex items-center gap-2 md:gap-4">
+            <div class="bg-surface-container border-2 border-black rounded-lg px-2 md:px-3 py-1 text-xs md:text-sm font-bold flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs md:text-sm text-secondary">emoji_events</span>
                 <span id="level-title-display">Seviye 1/4</span>
             </div>
-            <!-- Battery Status -->
-            <div class="flex items-center gap-2">
-                <span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span>
-                <div class="w-16 bg-surface-container border-2 border-black rounded-full h-4 relative overflow-hidden flex items-center">
+            <div class="flex items-center gap-1 md:gap-2">
+                <span class="material-symbols-outlined text-primary text-base md:text-2xl" style="font-variation-settings: 'FILL' 1;">battery_charging_full</span>
+                <div class="w-10 md:w-16 bg-surface-container border-2 border-black rounded-full h-3 md:h-4 relative overflow-hidden flex items-center">
                     <div id="header-battery-fill" class="bg-primary h-full transition-all duration-500" style="width: 25%;"></div>
                 </div>
                 <span id="header-battery-percent" class="font-bold text-xs text-primary">25%</span>
@@ -141,19 +164,19 @@
     </header>
 
     <!-- Main Game Area -->
-    <main class="flex-1 relative blueprint-grid overflow-hidden flex flex-col md:flex-row">
+    <main class="flex-1 relative blueprint-grid overflow-hidden flex flex-col md:flex-row" style="min-height:0">
 
         <!-- Left: Game Play Workspace -->
         <div class="flex-1 relative flex flex-col overflow-hidden">
             <!-- Level Mission / Instruction Overlay -->
-            <div class="p-3 w-full max-w-2xl mx-auto z-10">
-                <div class="bg-surface-container border-3 border-black hard-offset-shadow p-3 flex items-start gap-3 rounded-lg">
+            <div id="mission-card" class="p-2 md:p-3 w-full max-w-2xl mx-auto z-10">
+                <div class="bg-surface-container border-3 border-black hard-offset-shadow p-2 md:p-3 flex items-start gap-2 md:gap-3 rounded-lg">
                     <div class="bg-primary-container p-1 rounded-lg border-2 border-black flex-shrink-0">
-                        <span class="material-symbols-outlined text-on-primary-container text-xl">science</span>
+                        <span class="material-symbols-outlined text-on-primary-container text-base md:text-xl">science</span>
                     </div>
                     <div>
-                        <h2 id="level-mission-title" class="font-display font-bold text-base md:text-lg text-primary">Seviye 1: Işığı Aç!</h2>
-                        <p id="level-mission-desc" class="text-xs md:text-sm text-on-surface-variant font-medium">Bir pil ve bir ampulü birleştirerek kapalı devre oluştur ve ışığı yak.</p>
+                        <h2 id="level-mission-title" class="font-display font-bold text-sm md:text-lg text-primary">Seviye 1: Işığı Aç!</h2>
+                        <p id="level-mission-desc" class="text-[11px] md:text-sm text-on-surface-variant font-medium leading-snug">Bir pil ve bir ampulü birleştirerek kapalı devre oluştur ve ışığı yak.</p>
                     </div>
                 </div>
             </div>
@@ -193,62 +216,49 @@
             </div>
 
             <!-- Sparky Hints Dialogue (Bottom Left) -->
-            <div class="absolute bottom-4 left-4 z-30 flex items-end gap-2 max-w-sm md:max-w-md pointer-events-none">
-                <div class="w-16 h-16 md:w-20 md:h-20 bg-primary-container rounded-xl border-3 border-black overflow-hidden flex-shrink-0 pointer-events-auto">
-                    <!-- Using local mascot screen.png -->
+            <div id="sparky-area" class="absolute bottom-3 left-3 md:bottom-4 md:left-4 z-30 flex items-end gap-2 max-w-[55vw] md:max-w-md pointer-events-none">
+                <div class="mascot-img w-10 h-10 md:w-20 md:h-20 bg-primary-container rounded-xl border-3 border-black overflow-hidden flex-shrink-0 pointer-events-auto">
                     <img alt="Kıvılcım Mascot" class="w-full h-full object-cover" 
                          src="../k_v_lc_m_character_mascot/screen.png"
                          onerror="this.src='https://images.unsplash.com/photo-1618005182384-a83a8bd57fbe?auto=format&fit=crop&w=150&q=80'"/>
                 </div>
-                <div class="bg-white text-blueprint p-3 rounded-2xl border-3 border-black relative mb-4 hard-offset-shadow pointer-events-auto max-h-24 overflow-y-auto">
-                    <div class="absolute -left-2 bottom-3 w-4 h-4 bg-white border-b-3 border-l-3 border-black rotate-45"></div>
-                    <p id="sparky-bubble" class="font-bold text-xs md:text-sm leading-snug">Hadi başlayalım! İlk seviyede bir pil ve bir ampulü birbirine bağlamalıyız.</p>
+                <div class="bubble-box bg-white text-blueprint p-2 md:p-3 rounded-2xl border-3 border-black relative mb-3 hard-offset-shadow pointer-events-auto max-h-16 md:max-h-24 overflow-y-auto">
+                    <div class="absolute -left-2 bottom-3 w-3 h-3 md:w-4 md:h-4 bg-white border-b-3 border-l-3 border-black rotate-45"></div>
+                    <p id="sparky-bubble" class="font-bold text-[10px] md:text-sm leading-snug">Hadi başlayalım! İlk seviyede bir pil ve bir ampulü birbirine bağlamalıyız.</p>
                 </div>
             </div>
         </div>
 
-        <!-- Right / Bottom: Control Panel & Inventory -->
-        <div class="w-full md:w-80 bg-surface-container border-t-4 md:border-t-0 md:border-l-4 border-black flex flex-col p-4 z-30">
+        <!-- Right / Bottom: Control Panel & Inventory (Desktop) -->
+        <div id="desktop-panel" class="hidden md:flex w-full md:w-80 bg-surface-container border-t-4 md:border-t-0 md:border-l-4 border-black flex-col p-4 z-30">
             <!-- Level Selector Dashboard -->
             <div class="mb-4">
                 <h3 class="font-display font-bold text-xs text-secondary uppercase tracking-wider mb-2">Harita</h3>
                 <div class="grid grid-cols-5 gap-1.5">
-                    <button onclick="changeLevel(1)" id="btn-lvl-1" class="comic-border rounded bg-primary text-black font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">1</button>
-                    <button onclick="changeLevel(2)" id="btn-lvl-2" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">2</button>
-                    <button onclick="changeLevel(3)" id="btn-lvl-3" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">3</button>
-                    <button onclick="changeLevel(4)" id="btn-lvl-4" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">4</button>
-                    <button onclick="changeLevel(5)" id="btn-lvl-5" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">5</button>
-                    <button onclick="changeLevel(6)" id="btn-lvl-6" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">6</button>
-                    <button onclick="changeLevel(7)" id="btn-lvl-7" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">7</button>
-                    <button onclick="changeLevel(8)" id="btn-lvl-8" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">8</button>
-                    <button onclick="changeLevel(9)" id="btn-lvl-9" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">9</button>
-                    <button onclick="changeLevel(10)" id="btn-lvl-10" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">10</button>
-                    <button onclick="changeLevel(11)" id="btn-lvl-11" class="col-span-5 mt-1.5 comic-border rounded bg-surface text-on-surface opacity-40 font-bold py-1.5 text-center text-xs hard-offset-shadow cursor-not-allowed">SERBEST ATÖLYE 🔒</button>
+                    <button onclick="changeLevel(1); closeMobileDrawer()" id="btn-lvl-1" class="comic-border rounded bg-primary text-black font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">1</button>
+                    <button onclick="changeLevel(2); closeMobileDrawer()" id="btn-lvl-2" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">2</button>
+                    <button onclick="changeLevel(3); closeMobileDrawer()" id="btn-lvl-3" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">3</button>
+                    <button onclick="changeLevel(4); closeMobileDrawer()" id="btn-lvl-4" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">4</button>
+                    <button onclick="changeLevel(5); closeMobileDrawer()" id="btn-lvl-5" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">5</button>
+                    <button onclick="changeLevel(6); closeMobileDrawer()" id="btn-lvl-6" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">6</button>
+                    <button onclick="changeLevel(7); closeMobileDrawer()" id="btn-lvl-7" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">7</button>
+                    <button onclick="changeLevel(8); closeMobileDrawer()" id="btn-lvl-8" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">8</button>
+                    <button onclick="changeLevel(9); closeMobileDrawer()" id="btn-lvl-9" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">9</button>
+                    <button onclick="changeLevel(10); closeMobileDrawer()" id="btn-lvl-10" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1 text-center text-sm hard-offset-shadow transition-all duration-100 hover:translate-y-[2px] active:translate-y-[4px]">10</button>
+                    <button onclick="changeLevel(11); closeMobileDrawer()" id="btn-lvl-11" class="col-span-5 mt-1.5 comic-border rounded bg-surface text-on-surface opacity-40 font-bold py-1.5 text-center text-xs hard-offset-shadow cursor-not-allowed">SERBEST ATÖLYE 🔒</button>
                 </div>
             </div>
-
-            <!-- Inventory Tray -->
             <div class="flex-1 flex flex-col overflow-hidden">
                 <div class="flex justify-between items-center mb-2">
                     <h3 class="font-display font-bold text-xs text-secondary uppercase tracking-wider">Laboratuvar Çantası</h3>
                     <span class="text-[10px] text-on-surface-variant font-semibold">Sürükle veya Seç ve Yerleştir</span>
                 </div>
-                
-                <!-- Draggable / Selectable Tools list -->
-                <div id="inventory-list" class="flex-1 overflow-y-auto pr-1 flex md:flex-col gap-3 py-2 no-scrollbar md:h-auto min-h-[110px]">
-                    <!-- Items populated by JS -->
-                </div>
+                <div id="inventory-list" class="flex-1 overflow-y-auto pr-1 flex md:flex-col gap-3 py-2 no-scrollbar md:h-auto min-h-[110px]"></div>
             </div>
-
-            <!-- Simulation Controls and Action Buttons -->
             <div class="mt-4 pt-3 border-t border-surface-container-highest flex flex-col gap-3">
                 <div class="flex gap-2">
-                    <button onclick="clearWires()" class="flex-1 bg-surface border-3 border-black text-on-surface font-bold py-2 rounded-lg text-sm hard-offset-shadow hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:shadow-none transition-all">
-                        Kabloları Sil
-                    </button>
-                    <button onclick="resetLevel()" class="flex-1 bg-surface border-3 border-black text-on-surface font-bold py-2 rounded-lg text-sm hard-offset-shadow hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:shadow-none transition-all">
-                        Temizle
-                    </button>
+                    <button onclick="clearWires()" class="flex-1 bg-surface border-3 border-black text-on-surface font-bold py-2 rounded-lg text-sm hard-offset-shadow hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:shadow-none transition-all">Kabloları Sil</button>
+                    <button onclick="resetLevel()" class="flex-1 bg-surface border-3 border-black text-on-surface font-bold py-2 rounded-lg text-sm hard-offset-shadow hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:shadow-none transition-all">Temizle</button>
                 </div>
                 <button id="power-btn" onclick="toggleSimulation()" class="w-full bg-secondary border-3 border-black text-on-secondary font-display font-extrabold text-lg py-3 rounded-xl hard-offset-shadow hover:translate-y-[2px] hover:shadow-[2px_2px_0px_0px_rgba(0,0,0,1)] active:translate-y-[4px] active:shadow-none transition-all flex items-center justify-center gap-2">
                     <span class="material-symbols-outlined text-2xl font-bold">bolt</span>
@@ -258,36 +268,78 @@
         </div>
     </main>
 
-    <!-- Bottom Navigation (Educational Summary Links) -->
-    <footer class="bg-surface-container-highest border-t-4 border-black px-4 py-2 z-40">
-        <div class="flex justify-around items-center">
-            <button onclick="showInfoModal('open-close')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
-                <span class="material-symbols-outlined text-xl">settings_input_component</span>
-                <span>Açık/Kapalı</span>
-            </button>
-            <button onclick="showInfoModal('switch')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
-                <span class="material-symbols-outlined text-xl">toggle_on</span>
-                <span>Anahtar</span>
-            </button>
-            <button onclick="showInfoModal('conductors')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
-                <span class="material-symbols-outlined text-xl">electric_bolt</span>
-                <span>İletken/Yalıtkan</span>
-            </button>
-            <button onclick="showInfoModal('series-parallel')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
-                <span class="material-symbols-outlined text-xl">format_list_bulleted</span>
-                <span>Seri/Paralel</span>
-            </button>
-            <button onclick="showInfoModal('ammeter-voltmeter')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
-                <span class="material-symbols-outlined text-xl">speed</span>
-                <span>A/V metre</span>
-            </button>
-            <button onclick="showInfoModal('ohm-law')" class="flex flex-col items-center justify-center text-xs font-bold text-on-surface-variant hover:text-primary transition-colors">
-                <span class="material-symbols-outlined text-xl">function</span>
-                <span>Ohm Kanunu</span>
+    <!-- Mobile Backdrop + Drawer -->
+    <div id="mobile-backdrop" onclick="closeMobileDrawer()"></div>
+    <div id="mobile-drawer">
+        <div class="flex items-center justify-between pb-1">
+            <span class="font-display font-extrabold text-sm text-primary uppercase tracking-wide">⚡ Kontrol Paneli</span>
+            <button onclick="closeMobileDrawer()" class="w-7 h-7 rounded-full border-2 border-black bg-surface flex items-center justify-center font-bold text-on-surface">✕</button>
+        </div>
+        <div>
+            <h3 class="font-display font-bold text-xs text-secondary uppercase tracking-wider mb-1.5">Harita</h3>
+            <div class="grid grid-cols-5 gap-1.5">
+                <button onclick="changeLevel(1); closeMobileDrawer()" id="mbtn-lvl-1" class="comic-border rounded bg-primary text-black font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">1</button>
+                <button onclick="changeLevel(2); closeMobileDrawer()" id="mbtn-lvl-2" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">2</button>
+                <button onclick="changeLevel(3); closeMobileDrawer()" id="mbtn-lvl-3" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">3</button>
+                <button onclick="changeLevel(4); closeMobileDrawer()" id="mbtn-lvl-4" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">4</button>
+                <button onclick="changeLevel(5); closeMobileDrawer()" id="mbtn-lvl-5" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">5</button>
+                <button onclick="changeLevel(6); closeMobileDrawer()" id="mbtn-lvl-6" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">6</button>
+                <button onclick="changeLevel(7); closeMobileDrawer()" id="mbtn-lvl-7" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">7</button>
+                <button onclick="changeLevel(8); closeMobileDrawer()" id="mbtn-lvl-8" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">8</button>
+                <button onclick="changeLevel(9); closeMobileDrawer()" id="mbtn-lvl-9" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">9</button>
+                <button onclick="changeLevel(10); closeMobileDrawer()" id="mbtn-lvl-10" class="comic-border rounded bg-surface text-on-surface opacity-50 font-bold py-1.5 text-center text-sm hard-offset-shadow active:translate-y-[3px]">10</button>
+                <button onclick="changeLevel(11); closeMobileDrawer()" id="mbtn-lvl-11" class="col-span-5 mt-1 comic-border rounded bg-surface text-on-surface opacity-40 font-bold py-1.5 text-center text-xs hard-offset-shadow cursor-not-allowed">SERBEST ATÖLYE 🔒</button>
+            </div>
+        </div>
+        <div>
+            <div class="flex justify-between items-center mb-1.5">
+                <h3 class="font-display font-bold text-xs text-secondary uppercase tracking-wider">Laboratuvar Çantası</h3>
+                <span class="text-[9px] text-on-surface-variant font-semibold">Seç ve Yerleştir</span>
+            </div>
+            <div id="mobile-inventory-list" class="flex flex-wrap gap-2 py-1"></div>
+        </div>
+        <div class="flex flex-col gap-2 pt-1">
+            <div class="flex gap-2">
+                <button onclick="clearWires()" class="flex-1 bg-surface border-3 border-black text-on-surface font-bold py-2.5 rounded-lg text-sm hard-offset-shadow active:translate-y-[3px]">Kabloları Sil</button>
+                <button onclick="resetLevel()" class="flex-1 bg-surface border-3 border-black text-on-surface font-bold py-2.5 rounded-lg text-sm hard-offset-shadow active:translate-y-[3px]">Temizle</button>
+            </div>
+            <button id="mobile-power-btn" onclick="toggleSimulation(); closeMobileDrawer()" class="w-full bg-secondary border-3 border-black text-on-secondary font-display font-extrabold text-base py-3 rounded-xl hard-offset-shadow active:translate-y-[3px] flex items-center justify-center gap-2">
+                <span class="material-symbols-outlined text-xl font-bold">bolt</span>
+                <span>DEVREYİ BAĞLA!</span>
             </button>
         </div>
-        <!-- Developer Credit -->
-        <div class="text-center mt-1 border-t border-surface-container pt-1">
+    </div>
+    <button id="mobile-fab" onclick="openMobileDrawer()" aria-label="Kontrol Panelini Aç">⚡</button>
+
+    <!-- Bottom Navigation (Educational Summary Links) -->
+    <footer class="bg-surface-container-highest border-t-4 border-black px-2 md:px-4 py-1.5 md:py-2 z-40">
+        <div class="flex justify-around items-center">
+            <button onclick="showInfoModal('open-close')" class="flex flex-col items-center justify-center text-[10px] md:text-xs font-bold text-on-surface-variant hover:text-primary transition-colors px-1">
+                <span class="material-symbols-outlined text-lg md:text-xl">settings_input_component</span>
+                <span class="footer-label">Açık/Kapalı</span>
+            </button>
+            <button onclick="showInfoModal('switch')" class="flex flex-col items-center justify-center text-[10px] md:text-xs font-bold text-on-surface-variant hover:text-primary transition-colors px-1">
+                <span class="material-symbols-outlined text-lg md:text-xl">toggle_on</span>
+                <span class="footer-label">Anahtar</span>
+            </button>
+            <button onclick="showInfoModal('conductors')" class="flex flex-col items-center justify-center text-[10px] md:text-xs font-bold text-on-surface-variant hover:text-primary transition-colors px-1">
+                <span class="material-symbols-outlined text-lg md:text-xl">electric_bolt</span>
+                <span class="footer-label">İletken/Yalıtkan</span>
+            </button>
+            <button onclick="showInfoModal('series-parallel')" class="flex flex-col items-center justify-center text-[10px] md:text-xs font-bold text-on-surface-variant hover:text-primary transition-colors px-1">
+                <span class="material-symbols-outlined text-lg md:text-xl">format_list_bulleted</span>
+                <span class="footer-label">Seri/Paralel</span>
+            </button>
+            <button onclick="showInfoModal('ammeter-voltmeter')" class="flex flex-col items-center justify-center text-[10px] md:text-xs font-bold text-on-surface-variant hover:text-primary transition-colors px-1">
+                <span class="material-symbols-outlined text-lg md:text-xl">speed</span>
+                <span class="footer-label">A/V metre</span>
+            </button>
+            <button onclick="showInfoModal('ohm-law')" class="flex flex-col items-center justify-center text-[10px] md:text-xs font-bold text-on-surface-variant hover:text-primary transition-colors px-1">
+                <span class="material-symbols-outlined text-lg md:text-xl">function</span>
+                <span class="footer-label">Ohm Kanunu</span>
+            </button>
+        </div>
+        <div class="text-center mt-0.5 border-t border-surface-container pt-0.5 hidden md:block">
             <p class="text-[9px] text-on-surface-variant/40 font-semibold tracking-wide">Kıvılcım'ın Devre Macerası &bull; Geliştirici: <span class="text-primary/60">Ferit Efe Türksad Çolak</span> &bull; HTML5 &bull; İl&ouml;kul / Ortaokul Fen Bilgisi</p>
         </div>
     </footer>
@@ -3210,6 +3262,53 @@
             panel.innerHTML = html;
         }
 
+        // ═══════════════════════════════════════════════
+        // MOBILE DRAWER CONTROL
+        // ═══════════════════════════════════════════════
+        function openMobileDrawer() {
+            document.getElementById('mobile-drawer').classList.add('open');
+            document.getElementById('mobile-backdrop').classList.add('open');
+            syncMobileLevelButtons();
+            syncMobileInventory();
+            playClickSound();
+        }
+        function closeMobileDrawer() {
+            document.getElementById('mobile-drawer').classList.remove('open');
+            document.getElementById('mobile-backdrop').classList.remove('open');
+        }
+        function syncMobileLevelButtons() {
+            for (let i = 1; i <= 11; i++) {
+                const desktop = document.getElementById('btn-lvl-' + i);
+                const mobile  = document.getElementById('mbtn-lvl-' + i);
+                if (!desktop || !mobile) continue;
+                const isActive = desktop.classList.contains('bg-primary');
+                const isLocked = desktop.classList.contains('opacity-40') || desktop.classList.contains('cursor-not-allowed');
+                mobile.className = mobile.className
+                    .replace(/bg-\S+/g, '')
+                    .replace(/opacity-\S+/g, '')
+                    .replace(/cursor-\S+/g, '');
+                if (isActive) {
+                    mobile.classList.add('bg-primary', 'text-black');
+                } else if (isLocked) {
+                    mobile.classList.add('bg-surface', 'text-on-surface', 'opacity-40', 'cursor-not-allowed');
+                } else {
+                    mobile.classList.add('bg-surface', 'text-on-surface', 'opacity-50');
+                }
+            }
+        }
+        function syncMobileInventory() {
+            const src  = document.getElementById('inventory-list');
+            const dest = document.getElementById('mobile-inventory-list');
+            if (!src || !dest) return;
+            dest.innerHTML = '';
+            Array.from(src.children).forEach(child => {
+                const clone = child.cloneNode(true);
+                clone.style.width = '100%';
+                clone.style.maxWidth = '48%';
+                dest.appendChild(clone);
+            });
+        }
+
         // Window load event
         window.onload = () => {
             loadLevel(0);
@@ -3230,6 +3329,10 @@
                     }
                 }
             });
+
+            // Prevent page scroll on touch within the canvas
+            const canvas = document.getElementById('canvas-area');
+            canvas.addEventListener('touchmove', (e) => { e.preventDefault(); }, { passive: false });
         };
     </script>
 
